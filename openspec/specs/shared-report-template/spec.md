@@ -2,47 +2,16 @@
 
 ## Purpose
 
-Define the single shared report template used by the sonarqube-audit skill for every language, and keep the per-language audit files and SKILL.md free of duplicated report structure.
-
+Manter o formato do relatório da skill sonarqube-audit com uma única fonte executável (`scripts/lib/render.mjs`) e uma única descrição sincronizada (`references/report-template.md`), sem estrutura duplicada no SKILL.md.
 ## Requirements
+### Requirement: Documentação do formato sincronizada com o renderizador
+O formato do relatório SHALL ter uma única fonte executável, `sonarqube-audit/scripts/lib/render.mjs`, e uma única descrição, `sonarqube-audit/references/report-template.md`, que SHALL refletir as seções, a ordem, os ícones, as fases, o layout do Plano de Ação e o schema do enriquecimento produzidos pelo renderizador. O `SKILL.md` SHALL NOT repetir a estrutura do relatório e SHALL apontar para `references/report-template.md`.
 
-### Requirement: Template único de relatório compartilhado
-O sistema SHALL manter um único arquivo de template de relatório em `references/_shared/report-template.md` que serve como fonte de verdade para a estrutura do relatório gerado por qualquer linguagem.
+#### Scenario: Mudança de formato
+- **WHEN** uma seção, coluna ou layout do relatório é alterado em `render.mjs`
+- **THEN** `references/report-template.md` é atualizado na mesma mudança para descrever o novo formato
 
-#### Scenario: Template usado por TypeScript
-- **WHEN** a skill executa uma auditoria em projeto TypeScript
-- **THEN** o agente carrega `_shared/report-template.md` e gera o relatório substituindo `{linguagem}` por "TypeScript"
+#### Scenario: SKILL.md enxuto
+- **WHEN** o agente lê `SKILL.md`
+- **THEN** encontra apenas a referência a `references/report-template.md` para o formato do relatório, sem a lista de seções duplicada
 
-#### Scenario: Template usado por Java
-- **WHEN** a skill executa uma auditoria em projeto Java
-- **THEN** o agente carrega `_shared/report-template.md` e gera o relatório substituindo `{linguagem}` por "Java"
-
-#### Scenario: Correção no template aplica-se a todas as linguagens
-- **WHEN** um bug é corrigido no `_shared/report-template.md`
-- **THEN** ambas as linguagens geram relatórios com a correção aplicada sem necessidade de edição adicional
-
-### Requirement: audit.md contém apenas metodologia
-Cada arquivo `audit.md` por linguagem SHALL conter exclusivamente a metodologia de análise específica daquela linguagem e uma referência ao template compartilhado. O template do relatório NÃO SHALL estar duplicado nos audit.md.
-
-#### Scenario: audit.md de TypeScript
-- **WHEN** o agente carrega `references/typescript/audit.md`
-- **THEN** o arquivo contém apenas: título, fases de análise, categorização por domínio TS, e instrução para usar `_shared/report-template.md`
-
-#### Scenario: audit.md de Java
-- **WHEN** o agente carrega `references/java/audit.md`
-- **THEN** o arquivo contém apenas: título, fases de análise, categorização por domínio Java, e instrução para usar `_shared/report-template.md`
-
-### Requirement: SKILL.md sem redundâncias do template
-O `SKILL.md` NÃO SHALL repetir conteúdo que já está definido no template compartilhado. Referências ao formato do relatório SHALL apontar para o template.
-
-#### Scenario: Tabela de ícones mantida no SKILL.md
-- **WHEN** o agente lê o SKILL.md
-- **THEN** a tabela de ícones (seção/título e severidade) permanece no SKILL.md como referência rápida para o agente
-
-#### Scenario: Remoção do formato de tabelas inline
-- **WHEN** o agente lê o SKILL.md
-- **THEN** o formato da tabela "Arquivos com Violações" e o bloco do prompt de correção não estão inline; há referência ao template
-
-#### Scenario: Regras de consistência condensadas
-- **WHEN** o agente lê a seção "Consistência do Relatório" do SKILL.md
-- **THEN** a seção tem no máximo 10 linhas, contendo apenas regras comportamentais (seções obrigatórias, seções vazias) sem re-descrever o conteúdo do template

@@ -1,0 +1,56 @@
+{
+  "component": {
+    "key": "demo-audit",
+    "name": "demo-audit",
+    "qualifier": "TRK",
+    "measures": [
+      {
+        "metric": "reliability_rating",
+        "value": "4.0",
+        "bestValue": false
+      },
+      {
+        "metric": "ncloc_language_distribution",
+        "value": "java=14;js=3;web=1"
+      },
+      {
+        "metric": "software_quality_security_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "security_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "ncloc",
+        "value": "18"
+      },
+      {
+        "metric": "software_quality_reliability_rating",
+        "value": "4.0",
+        "bestValue": false
+      },
+      {
+        "metric": "files",
+        "value": "3"
+      },
+      {
+        "metric": "security_review_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "software_quality_maintainability_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "sqale_rating",
+        "value": "1.0",
+        "bestValue": true
+      }
+    ]
+  }
+}

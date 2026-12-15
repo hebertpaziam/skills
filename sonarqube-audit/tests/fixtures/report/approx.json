@@ -1,0 +1,163 @@
+{
+  "issues": [
+    {
+      "key": "p1",
+      "rule": "Web:S5256",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "quality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "status": "OPEN",
+      "file": "src/a.html",
+      "line": 3,
+      "message": "Add <th> headers to this table | layout",
+      "effort": "2min",
+      "effortMinutes": 2,
+      "creationDate": "2026-11-01T10:00:00+0000",
+      "source": "sonarqube"
+    },
+    {
+      "key": "n2",
+      "rule": "Web:S5256",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [],
+      "status": "OPEN",
+      "file": "src/b.html",
+      "line": 9,
+      "message": "Add <th> headers to this table",
+      "effort": "2min",
+      "effortMinutes": 2,
+      "creationDate": "2026-12-10T10:00:00+0000",
+      "source": "sonarqube"
+    },
+    {
+      "key": "p3",
+      "rule": "java:S2095",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "impacts": [
+        {
+          "quality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "status": "OPEN",
+      "file": "src/A.java",
+      "line": 10,
+      "message": "Use try-with-resources or close this \"Stream\" in a \"finally\" clause.",
+      "effort": "5min",
+      "effortMinutes": 5,
+      "creationDate": "2026-11-01T10:00:00+0000",
+      "source": "sonarqube"
+    },
+    {
+      "key": "p4",
+      "rule": "java:S2095",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "impacts": [],
+      "status": "OPEN",
+      "file": "src/B.java",
+      "line": 22,
+      "message": "Use try-with-resources",
+      "effort": "5min",
+      "effortMinutes": 5,
+      "creationDate": "2026-11-01T10:00:00+0000",
+      "source": "sonarqube"
+    },
+    {
+      "key": "p5",
+      "rule": "java:S3776",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "impacts": [],
+      "status": "OPEN",
+      "file": "src/C.java",
+      "line": 5,
+      "message": "Refactor this method to reduce its Cognitive Complexity from 30 to the 15 allowed.",
+      "effort": "30min",
+      "effortMinutes": 30,
+      "creationDate": "2026-11-01T10:00:00+0000",
+      "source": "sonarqube"
+    },
+    {
+      "key": "p6",
+      "rule": "Web:S5256",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [],
+      "status": "OPEN",
+      "file": "src/c.html",
+      "line": 1,
+      "message": "Add <th> headers (slow)",
+      "effort": "30min",
+      "effortMinutes": 30,
+      "creationDate": "2026-11-01T10:00:00+0000",
+      "source": "sonarqube"
+    },
+    {
+      "key": "n7",
+      "rule": "java:S1135",
+      "type": "CODE_SMELL",
+      "severity": "INFO",
+      "impacts": [],
+      "status": "OPEN",
+      "file": "src/D.java",
+      "line": 7,
+      "message": "Complete the task `TODO`",
+      "effort": "0min",
+      "effortMinutes": 0,
+      "creationDate": "2026-12-10T10:00:00+0000",
+      "source": "sonarqube"
+    }
+  ],
+  "hotspots": [
+    {
+      "key": "h1",
+      "rule": "java:S2245",
+      "probability": "HIGH",
+      "file": "src/R.java",
+      "line": 4,
+      "message": "Make sure `Random` is safe <here>"
+    }
+  ],
+  "rules": {
+    "java:S2095": {
+      "name": "Resources should be closed"
+    },
+    "java:S3776": {
+      "name": "Cognitive Complexity"
+    },
+    "java:S1135": {
+      "name": "Track uses of TODO tags"
+    },
+    "Web:S5256": {
+      "name": "Tables should have headers"
+    }
+  },
+  "meta": {
+    "mode": "approximate",
+    "files_analyzed": 5,
+    "languages": [
+      "JavaScript/TypeScript"
+    ],
+    "not_analyzed": [
+      {
+        "ext": "java",
+        "count": 3
+      }
+    ],
+    "fallback_map": {
+      "plugin_version": "4.2.3",
+      "sonar_version": "26.11.0.134175"
+    },
+    "unmapped_rules": [
+      "S9999"
+    ]
+  }
+}

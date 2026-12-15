@@ -1,0 +1,2375 @@
+{
+  "plugin_version": "4.2.3",
+  "sonar_version": "26.11.0.134175",
+  "generated_at": "2026-12-15T22:22:18.159Z",
+  "rules": {
+    "anchor-precedence": {
+      "code": "S5850",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "argument-type": {
+      "code": "S3782",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "arguments-order": {
+      "code": "S2234",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "arguments-usage": {
+      "code": "S3513",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "array-callback-without-return": {
+      "code": "S3796",
+      "severity": "BLOCKER",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "array-constructor": {
+      "code": "S1528",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "arrow-function-convention": {
+      "code": "S3524",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "assertions-in-test-cases": {
+      "code": "S8784",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "assertions-in-tests": {
+      "code": "S2699",
+      "severity": "BLOCKER",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "async-test-assertions": {
+      "code": "S8780",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "avoid-mutating-nested-properties-of-shallow-clones": {
+      "code": "S9135",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-apigateway-public-api": {
+      "code": "S6333",
+      "severity": "BLOCKER",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-ec2-rds-dms-public": {
+      "code": "S6329",
+      "severity": "BLOCKER",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-ec2-unencrypted-ebs-volume": {
+      "code": "S6275",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-efs-unencrypted": {
+      "code": "S6332",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-iam-all-privileges": {
+      "code": "S6302",
+      "severity": "BLOCKER",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-iam-all-resources-accessible": {
+      "code": "S6304",
+      "severity": "BLOCKER",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "aws-iam-privilege-escalation": {
+      "code": "S6317",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-iam-public-access": {
+      "code": "S6270",
+      "severity": "BLOCKER",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-opensearchservice-domain": {
+      "code": "S6308",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-rds-unencrypted-databases": {
+      "code": "S6303",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-restricted-ip-admin-access": {
+      "code": "S6321",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-s3-bucket-granted-access": {
+      "code": "S6265",
+      "severity": "BLOCKER",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-s3-bucket-insecure-http": {
+      "code": "S6249",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-s3-bucket-public-access": {
+      "code": "S6281",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-s3-bucket-versioning": {
+      "code": "S6252",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-sagemaker-unencrypted-notebook": {
+      "code": "S6319",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-sns-unencrypted-topics": {
+      "code": "S6327",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "aws-sqs-unencrypted-queue": {
+      "code": "S6330",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "bitwise-operators": {
+      "code": "S1529",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "block-scoped-var": {
+      "code": "S2392",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "bool-param-default": {
+      "code": "S4798",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "call-argument-line": {
+      "code": "S1472",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "chai-determinate-assertion": {
+      "code": "S6092",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "class-name": {
+      "code": "S101",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "class-prototype": {
+      "code": "S3525",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "code-eval": {
+      "code": "S1523",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "cognitive-complexity": {
+      "code": "S3776",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "comma-or-logical-or-case": {
+      "code": "S3616",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "comment-regex": {
+      "code": "S124",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "composite-assertions": {
+      "code": "S9073",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "concise-regex": {
+      "code": "S6353",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "conditional-indentation": {
+      "code": "S3973",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "confidential-information-logging": {
+      "code": "S5757",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "constructor-for-side-effects": {
+      "code": "S1848",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "content-length": {
+      "code": "S5693",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "content-security-policy": {
+      "code": "S5728",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "cookie-no-httponly": {
+      "code": "S3330",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "cors": {
+      "code": "S5122",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "csrf": {
+      "code": "S4502",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "cyclomatic-complexity": {
+      "code": "S1541",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "declarations-in-global-scope": {
+      "code": "S3798",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "deprecation": {
+      "code": "S1874",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "destructuring-assignment-syntax": {
+      "code": "S3514",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "different-types-comparison": {
+      "code": "S3403",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "disabled-auto-escaping": {
+      "code": "S5247",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "disabled-resource-integrity": {
+      "code": "S5725",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "disabled-timeout": {
+      "code": "S6080",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "dompurify-unsafe-config": {
+      "code": "S8479",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "duplicates-in-character-class": {
+      "code": "S5869",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "dynamically-constructed-templates": {
+      "code": "S7790",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "elseif-without-else": {
+      "code": "S126",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "empty-string-repetition": {
+      "code": "S5842",
+      "severity": "MINOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "encryption-secure-mode": {
+      "code": "S5542",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "existing-groups": {
+      "code": "S6328",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "explicit-test-skip": {
+      "code": "S8968",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "expression-complexity": {
+      "code": "S1067",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "file-header": {
+      "code": "S1451",
+      "severity": "BLOCKER",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "file-name-differ-from-class": {
+      "code": "S3317",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "file-permissions": {
+      "code": "S2612",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "file-uploads": {
+      "code": "S2598",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "fixme-tag": {
+      "code": "S1134",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "for-in": {
+      "code": "S1535",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "for-loop-increment-sign": {
+      "code": "S2251",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "frame-ancestors": {
+      "code": "S5732",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "function-inside-loop": {
+      "code": "S1515",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "function-name": {
+      "code": "S100",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "function-return-type": {
+      "code": "S3800",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "future-reserved-words": {
+      "code": "S1527",
+      "severity": "BLOCKER",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "generator-without-yield": {
+      "code": "S3531",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "hardcoded-secret-signatures": {
+      "code": "S6437",
+      "severity": "BLOCKER",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "hashing": {
+      "code": "S4790",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "hidden-files": {
+      "code": "S5691",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "hooks-before-test-cases": {
+      "code": "S8782",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "in-operator-type-error": {
+      "code": "S3785",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "inconsistent-function-call": {
+      "code": "S3686",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "index-of-compare-to-positive-number": {
+      "code": "S2692",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "insecure-cookie": {
+      "code": "S2092",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "insecure-jwt-token": {
+      "code": "S5659",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "inverted-assertion-arguments": {
+      "code": "S3415",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "jsx-no-leaked-render": {
+      "code": "S6439",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "label-position": {
+      "code": "S1439",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "link-with-target-blank": {
+      "code": "S5148",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "links-identical-texts-different-targets": {
+      "code": "S1101",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "max-lines": {
+      "code": "S104",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "max-lines-per-function": {
+      "code": "S138",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "max-switch-cases": {
+      "code": "S1479",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "max-union-size": {
+      "code": "S4622",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "memoize-cache-key": {
+      "code": "S8932",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "misplaced-loop-counter": {
+      "code": "S1994",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "nested-control-flow": {
+      "code": "S134",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "new-operator-misuse": {
+      "code": "S2999",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "no-all-duplicated-branches": {
+      "code": "S3923",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-alphabetical-sort": {
+      "code": "S2871",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "no-angular-bypass-sanitization": {
+      "code": "S6268",
+      "severity": "BLOCKER",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-array-delete": {
+      "code": "S2870",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-associative-arrays": {
+      "code": "S3579",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-async-constructor": {
+      "code": "S7059",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "no-built-in-override": {
+      "code": "S2424",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-case-label-in-switch": {
+      "code": "S1219",
+      "severity": "BLOCKER",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-clear-text-protocols": {
+      "code": "S5332",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-code-after-done": {
+      "code": "S6079",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-collapsible-if": {
+      "code": "S1066",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-collection-size-mischeck": {
+      "code": "S3981",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "no-commented-code": {
+      "code": "S125",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-control-regex": {
+      "code": "S6324",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "no-dead-store": {
+      "code": "S1854",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-debounce-throttle-in-render": {
+      "code": "S9114",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-debug-commands-in-ui-tests": {
+      "code": "S8959",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-default-utility-imports": {
+      "code": "S8927",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-delete-var": {
+      "code": "S3001",
+      "severity": "MINOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-duplicate-in-composite": {
+      "code": "S4621",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-duplicate-parameterized-test-case": {
+      "code": "S9078",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-duplicate-string": {
+      "code": "S1192",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-duplicate-test-title": {
+      "code": "S8754",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-duplicated-branches": {
+      "code": "S1871",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-element-overwrite": {
+      "code": "S4143",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-empty-after-reluctant": {
+      "code": "S6019",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-empty-alternatives": {
+      "code": "S6323",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "no-empty-character-class": {
+      "code": "S2639",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "no-empty-collection": {
+      "code": "S4158",
+      "severity": "MINOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-empty-group": {
+      "code": "S6331",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-empty-parameterized-test-dataset": {
+      "code": "S8998",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-empty-test-file": {
+      "code": "S2187",
+      "severity": "BLOCKER",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-empty-test-title": {
+      "code": "S8781",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-equals-in-for-termination": {
+      "code": "S888",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-exclusive-tests": {
+      "code": "S6426",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-extra-arguments": {
+      "code": "S930",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-fallthrough": {
+      "code": "S128",
+      "severity": "BLOCKER",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-fixed-wait-in-tests": {
+      "code": "S2925",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-floating-point-equality": {
+      "code": "S1244",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-for-in-iterable": {
+      "code": "S4139",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-forced-browser-interaction": {
+      "code": "S8783",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-function-declaration-in-block": {
+      "code": "S1530",
+      "severity": "MINOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-global-this": {
+      "code": "S2990",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-globals-shadowing": {
+      "code": "S2137",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-gratuitous-expressions": {
+      "code": "S2589",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-hardcoded-ip": {
+      "code": "S1313",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-hardcoded-passwords": {
+      "code": "S2068",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-hardcoded-secrets": {
+      "code": "S6418",
+      "severity": "BLOCKER",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-hook-setter-in-body": {
+      "code": "S6442",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-identical-conditions": {
+      "code": "S1862",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-identical-expressions": {
+      "code": "S1764",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-identical-functions": {
+      "code": "S4144",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-ignored-exceptions": {
+      "code": "S2486",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-ignored-return": {
+      "code": "S2201",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "no-implicit-dependencies": {
+      "code": "S4328",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-implicit-global": {
+      "code": "S2703",
+      "severity": "BLOCKER",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-in-misuse": {
+      "code": "S4619",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-incompatible-assertion-types": {
+      "code": "S5845",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "no-incomplete-assertions": {
+      "code": "S2970",
+      "severity": "BLOCKER",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-inconsistent-returns": {
+      "code": "S3801",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-incorrect-string-concat": {
+      "code": "S3402",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-internal-api-use": {
+      "code": "S6627",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-interpolation-in-inline-snapshots": {
+      "code": "S8967",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-intrusive-permissions": {
+      "code": "S5604",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-invalid-regexp": {
+      "code": "S5856",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "no-invariant-returns": {
+      "code": "S3516",
+      "severity": "BLOCKER",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-inverted-boolean-check": {
+      "code": "S1940",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-ip-forward": {
+      "code": "S5759",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-labels": {
+      "code": "S1119",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-literal-call": {
+      "code": "S6958",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-mime-sniff": {
+      "code": "S5734",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-misleading-array-reverse": {
+      "code": "S4043",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-misleading-character-class": {
+      "code": "S5868",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "no-mixed-completion-style": {
+      "code": "S8960",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-mixed-content": {
+      "code": "S5730",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-mutate-reactive-state-in-updated-hook": {
+      "code": "S9163",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-nested-assignment": {
+      "code": "S1121",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-nested-conditional": {
+      "code": "S3358",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-nested-functions": {
+      "code": "S2004",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-nested-incdec": {
+      "code": "S881",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-nested-switch": {
+      "code": "S1821",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-nested-template-literals": {
+      "code": "S4624",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-networkidle-wait": {
+      "code": "S9332",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-os-command-from-path": {
+      "code": "S4036",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-parameter-reassignment": {
+      "code": "S1226",
+      "severity": "MINOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-primitive-wrappers": {
+      "code": "S1533",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-redundant-assignments": {
+      "code": "S4165",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-redundant-boolean": {
+      "code": "S1125",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-redundant-jump": {
+      "code": "S3626",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-redundant-optional": {
+      "code": "S4782",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-redundant-parentheses": {
+      "code": "S1110",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-reference-error": {
+      "code": "S3827",
+      "severity": "BLOCKER",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-referrer-policy": {
+      "code": "S5736",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-regex-spaces": {
+      "code": "S6326",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-require-or-define": {
+      "code": "S3533",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-return-type-any": {
+      "code": "S4324",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-same-argument-assert": {
+      "code": "S5863",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-same-line-conditional": {
+      "code": "S3972",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-selector-parameter": {
+      "code": "S2301",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-session-cookies-on-static-assets": {
+      "code": "S8441",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-skipped-tests": {
+      "code": "S1607",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-small-switch": {
+      "code": "S1301",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-sonar-comments": {
+      "code": "S1291",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-tab": {
+      "code": "S105",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-table-as-layout": {
+      "code": "S5257",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-trivial-assertions": {
+      "code": "S5914",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-try-promise": {
+      "code": "S4822",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "no-undefined-argument": {
+      "code": "S4623",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "no-undefined-assignment": {
+      "code": "S2138",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-unenclosed-multiline-block": {
+      "code": "S2681",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-uniq-key": {
+      "code": "S6486",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-unsafe-unzip": {
+      "code": "S5042",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-unthrown-error": {
+      "code": "S3984",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-unused-collection": {
+      "code": "S4030",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-unused-function-argument": {
+      "code": "S1172",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-unused-vars": {
+      "code": "S1481",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-use-of-empty-return-value": {
+      "code": "S3699",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-useless-catch": {
+      "code": "S2737",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-useless-increment": {
+      "code": "S2123",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-useless-intersection": {
+      "code": "S4335",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "no-useless-react-setstate": {
+      "code": "S6443",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-variable-usage-before-declaration": {
+      "code": "S1526",
+      "severity": "BLOCKER",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-vue-class-component": {
+      "code": "S9145",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-vue-mixins": {
+      "code": "S9150",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "no-weak-cipher": {
+      "code": "S5547",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-weak-keys": {
+      "code": "S4426",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "no-wildcard-import": {
+      "code": "S2208",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "non-existent-operator": {
+      "code": "S2757",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "non-number-in-arithmetic-expression": {
+      "code": "S3760",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "null-dereference": {
+      "code": "S2259",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "object-alt-content": {
+      "code": "S5264",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "operation-returning-nan": {
+      "code": "S3757",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "os-command": {
+      "code": "S4721",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "parameterized-tests": {
+      "code": "S5976",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "post-message": {
+      "code": "S2819",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "prefer-cypress-should": {
+      "code": "S9162",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "prefer-default-last": {
+      "code": "S4524",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "prefer-immediate-return": {
+      "code": "S1488",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "prefer-native-axios-alternative": {
+      "code": "S9339",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "prefer-native-jquery-alternative": {
+      "code": "S9144",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "prefer-native-lodash-alternative": {
+      "code": "S8907",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "prefer-object-literal": {
+      "code": "S2428",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "prefer-promise-shorthand": {
+      "code": "S4634",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "prefer-read-only-props": {
+      "code": "S6759",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "prefer-regexp-exec": {
+      "code": "S6594",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "prefer-single-boolean-return": {
+      "code": "S1126",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "prefer-specific-assertions": {
+      "code": "S5906",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "prefer-type-guard": {
+      "code": "S4322",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "prefer-while": {
+      "code": "S1264",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "production-debug": {
+      "code": "S4507",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "pseudo-random": {
+      "code": "S2245",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "public-static-readonly": {
+      "code": "S1444",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "publicly-writable-directories": {
+      "code": "S5443",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "reduce-initial-value": {
+      "code": "S6959",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "redundant-type-aliases": {
+      "code": "S6564",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "regex-complexity": {
+      "code": "S5843",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "review-blockchain-mnemonic": {
+      "code": "S7639",
+      "severity": "BLOCKER",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "session-regeneration": {
+      "code": "S5876",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "shorthand-property-grouping": {
+      "code": "S3499",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "single-char-in-character-classes": {
+      "code": "S6397",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "single-character-alternation": {
+      "code": "S6035",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "slow-regex": {
+      "code": "S5852",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "sql-queries": {
+      "code": "S2077",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "stable-tests": {
+      "code": "S5973",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "stateful-regex": {
+      "code": "S6351",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "strict-transport-security": {
+      "code": "S5739",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "strings-comparison": {
+      "code": "S3003",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "super-linear-regex": {
+      "code": "S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "synchronous-exception-assertions": {
+      "code": "S9072",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": true
+    },
+    "synchronous-suite-callback": {
+      "code": "S8785",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "table-header": {
+      "code": "S5256",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "table-header-reference": {
+      "code": "S5260",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "test-check-exception": {
+      "code": "S5958",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "testing-library-prefer-query-by-disappearance": {
+      "code": "S9153",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "testing-library-query-assertion": {
+      "code": "S9027",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "todo-tag": {
+      "code": "S1135",
+      "severity": "INFO",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "too-many-break-or-continue-in-loop": {
+      "code": "S135",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "unicode-aware-regex": {
+      "code": "S5867",
+      "severity": "MINOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "unused-import": {
+      "code": "S1128",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "unused-named-groups": {
+      "code": "S5860",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "unverified-certificate": {
+      "code": "S4830",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "unverified-hostname": {
+      "code": "S5527",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "updated-const-var": {
+      "code": "S3500",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "updated-loop-counter": {
+      "code": "S2310",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "use-type-alias": {
+      "code": "S4323",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "useless-string-operation": {
+      "code": "S1154",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "values-not-convertible-to-numbers": {
+      "code": "S3758",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "variable-name": {
+      "code": "S117",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "vitest-mock-at-module-scope": {
+      "code": "S9169",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": false
+    },
+    "void-use": {
+      "code": "S3735",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "weak-ssl": {
+      "code": "S4423",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "web-sql-database": {
+      "code": "S2817",
+      "severity": "BLOCKER",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": false,
+      "requires_type_checking": true
+    },
+    "x-powered-by": {
+      "code": "S5689",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    },
+    "xml-parser-xxe": {
+      "code": "S2755",
+      "severity": "BLOCKER",
+      "type": "VULNERABILITY",
+      "hotspot": false,
+      "sonar_way": true,
+      "requires_type_checking": false
+    }
+  }
+}

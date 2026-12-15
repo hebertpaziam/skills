@@ -1,6 +1,6 @@
 // Diff por issue, derivado do histórico do próprio SonarQube (sem arquivos de estado):
 //   ✅ corrigida = fechada (FIXED) depois da análise anterior
-//   ➖ N/A       = fechada por REMOVED (arquivo/componente removido)
+//   ➖ N/A       = fechada por REMOVED (arquivo removido/excluído da análise ou regra desativada)
 //   ❌ persiste  = aberta e criada até a análise anterior
 //   🆕 nova      = aberta e criada depois da análise anterior
 import { parseSonarDate } from "./sonar-api.mjs";

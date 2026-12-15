@@ -1,0 +1,436 @@
+{
+  "total": 8,
+  "p": 1,
+  "ps": 500,
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 500,
+    "total": 8
+  },
+  "issues": [
+    {
+      "key": "f7a8d77b-173a-46aa-a5d6-4498c7be8ef4",
+      "rule": "java:S2119",
+      "severity": "CRITICAL",
+      "component": "demo-audit:src/Demo.java",
+      "project": "demo-audit",
+      "line": 11,
+      "hash": "1a0052b96a61799f8fa031bf1dcdd8b1",
+      "textRange": {
+        "startLine": 11,
+        "endLine": 11,
+        "startOffset": 46,
+        "endOffset": 52
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Save and re-use this \"Random\".",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [],
+      "creationDate": "2026-12-15T21:36:01+0000",
+      "updateDate": "2026-12-15T21:36:01+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "db4a3526-d113-4a97-8c76-88ef1ec927ff",
+      "rule": "java:S1764",
+      "severity": "MAJOR",
+      "component": "demo-audit:src/Demo.java",
+      "project": "demo-audit",
+      "line": 16,
+      "hash": "d4e1b68959f996789194e62c727817a4",
+      "textRange": {
+        "startLine": 16,
+        "endLine": 16,
+        "startOffset": 20,
+        "endOffset": 21
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "demo-audit:src/Demo.java",
+              "textRange": {
+                "startLine": 16,
+                "endLine": 16,
+                "startOffset": 15,
+                "endOffset": 16
+              },
+              "msg": "Identical sub-expression.",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Correct one of the identical sub-expressions on both sides of operator \"==\"",
+      "effort": "2min",
+      "debt": "2min",
+      "author": "",
+      "tags": [
+        "cert"
+      ],
+      "creationDate": "2026-12-15T21:36:01+0000",
+      "updateDate": "2026-12-15T21:36:01+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "21860b77-d329-4ba3-b04e-78e48e07689d",
+      "rule": "javascript:S3923",
+      "severity": "MAJOR",
+      "component": "demo-audit:src/app.js",
+      "project": "demo-audit",
+      "line": 1,
+      "hash": "a0d91a1207efc308a9b4a67ad70c4b55",
+      "textRange": {
+        "startLine": 1,
+        "endLine": 1,
+        "startOffset": 32,
+        "endOffset": 82
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Remove this conditional structure or edit its code blocks so that they're not all the same.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "",
+      "tags": [],
+      "creationDate": "2026-12-15T21:36:01+0000",
+      "updateDate": "2026-12-15T21:36:01+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "efe9e675-5c32-4c3b-896a-57da8d0d4106",
+      "rule": "javascript:S3516",
+      "severity": "BLOCKER",
+      "component": "demo-audit:src/app.js",
+      "project": "demo-audit",
+      "line": 1,
+      "hash": "a0d91a1207efc308a9b4a67ad70c4b55",
+      "textRange": {
+        "startLine": 1,
+        "endLine": 1,
+        "startOffset": 9,
+        "endOffset": 10
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "demo-audit:src/app.js",
+              "textRange": {
+                "startLine": 1,
+                "endLine": 1,
+                "startOffset": 53,
+                "endOffset": 57
+              },
+              "msg": "Returned value.",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "demo-audit:src/app.js",
+              "textRange": {
+                "startLine": 1,
+                "endLine": 1,
+                "startOffset": 75,
+                "endOffset": 79
+              },
+              "msg": "Returned value.",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this function to not always return the same value.",
+      "effort": "4min",
+      "debt": "4min",
+      "author": "",
+      "tags": [
+        "editable-source"
+      ],
+      "creationDate": "2026-12-15T21:36:01+0000",
+      "updateDate": "2026-12-15T21:36:01+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "4a33e708-76f5-4b68-a640-1483cca1f687",
+      "rule": "Web:DoctypePresenceCheck",
+      "severity": "MAJOR",
+      "component": "demo-audit:src/page.html",
+      "project": "demo-audit",
+      "line": 1,
+      "hash": "62c80ca8c9c45fd3b3a5446514ca6264",
+      "textRange": {
+        "startLine": 1,
+        "endLine": 1,
+        "startOffset": 0,
+        "endOffset": 6
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Insert a <!DOCTYPE> declaration to before this <html> tag.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "user-experience"
+      ],
+      "creationDate": "2026-12-15T21:36:01+0000",
+      "updateDate": "2026-12-15T21:36:01+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "78d34e40-0079-44a9-a5c6-505990064b41",
+      "rule": "Web:S5254",
+      "severity": "MAJOR",
+      "component": "demo-audit:src/page.html",
+      "project": "demo-audit",
+      "line": 1,
+      "hash": "62c80ca8c9c45fd3b3a5446514ca6264",
+      "textRange": {
+        "startLine": 1,
+        "endLine": 1,
+        "startOffset": 0,
+        "endOffset": 6
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add \"lang\" and/or \"xml:lang\" attributes to the \"<html>\" or \"<body>\" element",
+      "effort": "2min",
+      "debt": "2min",
+      "author": "",
+      "tags": [
+        "accessibility",
+        "wcag2-a"
+      ],
+      "creationDate": "2026-12-15T21:36:01+0000",
+      "updateDate": "2026-12-15T21:36:01+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "9593707a-92e2-4879-b894-cd7c18c5dcca",
+      "rule": "Web:S5256",
+      "severity": "MAJOR",
+      "component": "demo-audit:src/page.html",
+      "project": "demo-audit",
+      "line": 1,
+      "hash": "62c80ca8c9c45fd3b3a5446514ca6264",
+      "textRange": {
+        "startLine": 1,
+        "endLine": 1,
+        "startOffset": 12,
+        "endOffset": 19
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add \"<th>\" headers to this \"<table>\".",
+      "effort": "2min",
+      "debt": "2min",
+      "author": "",
+      "tags": [
+        "accessibility",
+        "wcag2-a"
+      ],
+      "creationDate": "2026-12-15T21:36:01+0000",
+      "updateDate": "2026-12-15T21:36:01+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "c33c3ede-e397-4824-9e6e-fd4eda7ad66b",
+      "rule": "Web:PageWithoutTitleCheck",
+      "severity": "MAJOR",
+      "component": "demo-audit:src/page.html",
+      "project": "demo-audit",
+      "line": 1,
+      "hash": "62c80ca8c9c45fd3b3a5446514ca6264",
+      "textRange": {
+        "startLine": 1,
+        "endLine": 1,
+        "startOffset": 0,
+        "endOffset": 77
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a <title> tag to this page.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "user-experience"
+      ],
+      "creationDate": "2026-12-15T21:36:01+0000",
+      "updateDate": "2026-12-15T21:36:01+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "facets": [
+    {
+      "property": "severities",
+      "values": [
+        {
+          "val": "MAJOR",
+          "count": 6
+        },
+        {
+          "val": "BLOCKER",
+          "count": 1
+        },
+        {
+          "val": "CRITICAL",
+          "count": 1
+        },
+        {
+          "val": "INFO",
+          "count": 0
+        },
+        {
+          "val": "MINOR",
+          "count": 0
+        }
+      ]
+    }
+  ]
+}

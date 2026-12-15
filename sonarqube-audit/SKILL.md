@@ -19,33 +19,53 @@ Se a intenção não for 100% clara, rode `detect` (abaixo) e confirme informand
 
 Só execute após confirmação explícita.
 
+## Perguntas obrigatórias (mesmo com o pedido explícito)
+
+Duas situações têm efeito colateral e **sempre** exigem pergunta ao usuário antes do `scan`, independentemente de a intenção estar clara. Use o resultado do `detect`:
+
+1. **Java sem bytecode** (`java.binaries = "missing"` e `java.build` preenchido). Compilar executa o build do projeto na máquina do usuário. Pergunte citando o comando exato de `java.build.command`:
+
+   > O projeto Java não está compilado, e sem bytecode o SonarQube perde precisão nas regras semânticas. Posso executar `{java.build.command}` (sem rodar testes) antes do scan? (sim/não)
+
+   Só com "sim" passe `--build-java` ao `scan`. Com "não", rode sem a flag (o relatório registra a limitação). Se `java.build` for `null`, não há como compilar: não pergunte e siga sem a flag.
+
+2. **Modo servidor** (`mode = "server"`). O `scan` recusa rodar sem `--publish` ou `--no-scan`. Pergunte e passe a flag da resposta:
+
+   > Há um SonarQube configurado em `{server.url}`. Posso **publicar uma nova análise** do código atual nele (substitui a análise atual do projeto `{server.project_key}`), ou prefere usar apenas a **última análise existente** (de `{server.last_analysis}`, que pode estar desatualizada)?
+
+   Publicar → `--publish`. Usar a última → `--no-scan`. Nunca publique sem resposta afirmativa.
+
 ## Fluxo
 
 `SK` = diretório desta skill (onde está este arquivo). `PROJ` = raiz do projeto. Todos os comandos usam apenas Node.
 
-1. **Modo** (opcional, para a confirmação): `node SK/scripts/audit.mjs detect PROJ` → `{"mode": "docker|server|approximate", "notes": [...]}`.
-2. **Scan:** `node SK/scripts/audit.mjs scan PROJ` → imprime o caminho do `issues.json`. Escolha automática do modo: `SONAR_URL`+`SONAR_TOKEN` (servidor; só coleta o que já foi analisado) → Docker → aproximado. Opções: `--mode`, `--keep` (mantém o container rodando), `--port N`.
-3. **Enriquecimento (LLM):** leia o `issues.json` (campos `issues`, `hotspots`, `rules`) e escreva um JSON de enriquecimento com `como_corrigir` curto em pt-BR para **cada regra presente**, conforme `references/report-template.md`. Use `rules[<regra>].name/description` do próprio `issues.json`; só se faltar contexto consulte `api/rules/show`. Não altere contagens, severidades nem a lista de issues.
-4. **Render:** `node SK/scripts/audit.mjs render PROJ --issues <issues.json> --enrich <enriquecimento.json>` → grava `sonarqube-reports/<projeto>_<timestamp>.md`. O diff corrigida/persiste/nova vem do histórico do próprio SonarQube (nenhum arquivo de estado é criado no projeto); no modo aproximado não há diff.
+1. **Detecção** (sempre; base da confirmação e das perguntas obrigatórias): `node SK/scripts/audit.mjs detect PROJ` → `{"mode": "docker|server|approximate", "notes": [...], "java": {"has_java", "binaries": "present|missing|n/a", "build": {"tool", "command", "wrapper"} | null}, "server": {"url", "project_key", "last_analysis"}}` (`java` só com projeto Java fora do modo aproximado; `server` só no modo servidor).
+2. **Scan:** `node SK/scripts/audit.mjs scan PROJ [opções]` → imprime uma linha JSON `{"issues": "<caminho>", "rules": "<caminho>"}`. Escolha automática do modo: `SONAR_URL`+`SONAR_TOKEN` (servidor; chave do projeto: `SONAR_PROJECT_KEY` → `sonar.projectKey` do `sonar-project.properties` → derivada) → Docker → aproximado. Opções: `--mode`, `--keep` (mantém o container rodando ao final), `--port N`, `--scanner-timeout <min>` (padrão 60), `--build-java` (só após o "sim" do usuário), `--publish` | `--no-scan` (modo servidor, obrigatório: uma das duas). O scan respeita o `sonar-project.properties` do projeto e, em repositórios git, analisa tudo que o git não ignora.
+3. **Enriquecimento (LLM):** leia **somente** o `rules` impresso pelo `scan` (`rules.json`: uma entrada por regra com `name`, `type`, `max_severity`, `count`, `description`, `sample_messages`, `top_files` e, quando existir, `known_hint`) e escreva um JSON de enriquecimento com `como_corrigir` curto em pt-BR para **cada regra presente**, conforme `references/report-template.md`. Regras com `known_hint` têm orientação de falso positivo conhecido: incorpore-a ao `como_corrigir`. Só se faltar contexto consulte o `issues.json` pontualmente ou `api/rules/show`. Não altere contagens, severidades nem a lista de issues.
+4. **Render:** `node SK/scripts/audit.mjs render PROJ --issues <issues.json> --enrich <enriquecimento.json>` → grava `sonarqube-reports/<projeto>_<timestamp>.md`. Se o stderr trouxer `AVISO: N regra(s) sem como_corrigir: ...`, complete o enriquecimento dessas regras e rode o `render` de novo (uma vez). O diff corrigida/persiste/nova vem do histórico do próprio SonarQube (nenhum arquivo de estado é criado no projeto); no modo aproximado não há diff.
 
 Salve o JSON de enriquecimento em diretório temporário do sistema (nunca dentro do projeto).
 
 ## Regras de ouro
 
-- **O Sonar é a fonte de verdade.** Nunca detecte, adicione, remova ou reclassifique violações por conta própria. Se um alerta parecer falso positivo, registre isso no `como_corrigir`; não o oculte.
+- **O Sonar é a fonte de verdade.** Nunca detecte, adicione, remova ou reclassifique violações por conta própria. Se um alerta parecer falso positivo (ou a regra trouxer `known_hint`), registre isso no `como_corrigir`; não o oculte nem proponha mudança que degrade acessibilidade ou duplique markup.
 - **Hotspots não são vulnerabilidades** — o relatório os mostra à parte.
 - **Modo aproximado:** o relatório já traz o aviso; nunca descreva esses números como "do SonarQube".
-- **Saída no terminal:** nenhum texto intermediário. Ao final, apenas a linha impressa pelo `render` (`Relatório gerado: <arquivo>.md`). Se um script falhar (`ERRO: ...`), emita uma única mensagem com o erro e a ação corretiva.
+- **Saída no terminal:** nenhum texto intermediário (as perguntas obrigatórias acima, feitas antes do scan, são a única exceção). Ao final, apenas a linha impressa pelo `render` (`Relatório gerado: <arquivo>.md`). Se um script falhar (`ERRO: ...`), emita uma única mensagem com o erro e a ação corretiva.
 - Nunca instale nada globalmente; nunca imprima tokens/senhas.
-
-## Falsos positivos conhecidos (reflita no `como_corrigir`)
-
-- `Web:S5256` (tabela sem `<th>`): o Sonar analisa o template isolado e não enxerga `<th>` vindo de `<ng-content>`/slot ou de outro template. Antes de sugerir correção, verifique o uso do componente; se o cabeçalho é projetado, indique "False Positive" (e, se quiserem versionar, `sonar.issue.ignore.multicriteria` em `sonar-project.properties`). Nunca sugira `role="presentation"` para tabela de dados — só para tabela de layout.
-- Em geral: se a causa for conteúdo projetado/dinâmico fora do arquivo, diga isso explicitamente em vez de propor uma mudança que degrade acessibilidade ou duplique markup.
 
 ## Limitações conhecidas (já descritas no relatório)
 
 - Community não tem análise de taint; JSP é coberto só pelas regras do plugin Web do Sonar.
-- Java sem `target/classes`/`build/classes` perde precisão em regras semânticas — compile antes para melhor fidelidade.
+- Java sem bytecode perde precisão em regras semânticas — por isso a skill oferece compilar (Maven: bytecode e dependências; Gradle: só o bytecode). Se o usuário recusar, a limitação fica registrada no relatório.
 - Docker local: o Elasticsearch embutido exige `vm.max_map_count >= 262144` no host.
 - Sem permissão no socket do Docker (usuário fora do grupo `docker`) → a skill cai no modo aproximado e avisa.
+- `--publish` sem Docker usa o scanner npm (`@sonar/scan`, instalado em diretório temporário), que precisa de um JRE (Java 17+ ou o fornecido por um SonarQube >= 10.6). O token precisa da permissão *Execute Analysis*.
+
+## Operação do SonarQube local (modo Docker)
+
+- **Uma auditoria por vez:** um lock em `~/.config/sonarqube-audit/server.lock` serializa as execuções; uma segunda auditoria aguarda até 10 min e depois falha com mensagem. Lock de processo encerrado é removido automaticamente.
+- **Container:** a skill só para o container se foi ela que o iniciou (e sem `--keep`). Se `SONAR_IMAGE` mudar em `scripts/lib/config.mjs`, o container é recriado com a nova imagem preservando os volumes (o Sonar migra o banco; rebaixar versão exige apagar os volumes).
+- **Chave do projeto:** `<nome-da-pasta>-<hash do caminho>`; pastas homônimas não compartilham histórico. Projetos auditados antes dessa regra ficam órfãos no Sonar local (sem efeito); para limpar, apague-os pela UI (`--keep` deixa o servidor no ar) ou via `api/projects/delete`.
+- **Tokens:** cada execução usa um token próprio e o revoga ao final.
+- **Cache do scanner:** volume `sonarqube-audit-scanner-cache` (plugins de análise); pode ser removido a qualquer momento com `docker volume rm`.

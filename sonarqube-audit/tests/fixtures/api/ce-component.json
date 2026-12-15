@@ -1,0 +1,22 @@
+{
+  "queue": [],
+  "current": {
+    "id": "0fde83b0-b2bd-4e9c-b1e2-584b44f50af8",
+    "type": "REPORT",
+    "componentId": "1d26490d-4a94-4589-a4c1-834c4ac75639",
+    "componentKey": "demo-audit",
+    "componentName": "demo-audit",
+    "componentQualifier": "TRK",
+    "analysisId": "2c3232dd-a6d4-408b-97ff-750eab8a1313",
+    "status": "SUCCESS",
+    "submittedAt": "2026-12-15T21:36:23+0000",
+    "submitterLogin": "admin",
+    "startedAt": "2026-12-15T21:36:24+0000",
+    "executedAt": "2026-12-15T21:36:33+0000",
+    "executionTimeMs": 9181,
+    "hasScannerContext": true,
+    "warningCount": 0,
+    "warnings": [],
+    "infoMessages": []
+  }
+}

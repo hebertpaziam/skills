@@ -1,13 +1,17 @@
 // Ciclo de vida do SonarQube Community e do scanner via Docker.
 import fs from "node:fs";
 import net from "node:net";
+import os from "node:os";
 import path from "node:path";
 import {
-  CONTAINER_NAME, DEFAULT_PORT, NETWORK_NAME, SCANNER_IMAGE, SONAR_IMAGE,
+  CONTAINER_NAME, DEFAULT_PORT, NETWORK_NAME, SCANNER_CACHE_VOLUME,
+  SCANNER_CONTAINER_PREFIX, SCANNER_IMAGE, SCANNER_TIMEOUT_MS, SCANNER_USER_HOME, SONAR_IMAGE,
   STARTUP_TIMEOUT_MS, VOLUMES, WORK_ROOT,
 } from "./config.mjs";
-import { AuditError, fetchWithTimeout, gitignoreToSonarExclusions, log, run, sleep } from "./util.mjs";
-import { EXCLUDE_DIRS, EXCLUDE_FILE_GLOBS } from "./config.mjs";
+import { AuditError, fetchWithTimeout, log, run, sleep } from "./util.mjs";
+import {
+  buildScannerProps, ceTaskIdFrom, containerPaths, exceedsArgsLimit, scannerArgs, scannerFailure, serializeProperties,
+} from "./scanner-props.mjs";
 
 const docker = (...args) => run("docker", args);
 
@@ -40,12 +44,29 @@ async function pickPort(preferred) {
   });
 }
 
-function containerState() {
-  const r = docker("inspect", "--format", "{{.State.Running}}|{{(index (index .HostConfig.PortBindings \"9000/tcp\") 0).HostPort}}", CONTAINER_NAME);
+// -> null (não existe) | { running, image, port }
+export function containerState() {
+  const r = docker("inspect", "--format", "{{.State.Running}}|{{.Config.Image}}|{{json .HostConfig.PortBindings}}", CONTAINER_NAME);
   if (r.status !== 0) return null;
-  const [running, port] = r.stdout.trim().split("|");
-  return { running: running === "true", port: Number(port) || null };
+  const [running, image, bindings] = r.stdout.trim().split("|");
+  let port = null;
+  try { port = Number(JSON.parse(bindings)?.["9000/tcp"]?.[0]?.HostPort) || null; } catch { /* sem binding */ }
+  return { running: running === "true", image, port };
 }
+
+// Decisão pura do que fazer com o container dedicado.
+//   create   : não existe
+//   recreate : existe com imagem diferente da fixada (volumes preservados) ou sem porta publicada
+//   reuse    : já está rodando com a imagem certa
+//   start    : parado com a imagem certa
+export function planContainer(state, image = SONAR_IMAGE) {
+  if (!state) return "create";
+  if (state.image !== image || !state.port) return "recreate";
+  return state.running ? "reuse" : "start";
+}
+
+// Só para o container se foi esta execução que o iniciou e não pediram para mantê-lo.
+export const shouldStop = ({ startedByUs, keep }) => Boolean(startedByUs) && !keep;
 
 export async function fetchStatus(baseUrl) {
   try {
@@ -54,44 +75,58 @@ export async function fetchStatus(baseUrl) {
   } catch { return null; }
 }
 
+// Baixa a imagem se ainda não existir localmente (sem timeout: o primeiro download pode ser longo).
+export function ensureImage(image) {
+  if (docker("image", "inspect", image).status === 0) return;
+  log(`baixando a imagem ${image} (somente na primeira vez; pode demorar)...`);
+  const r = run("docker", ["pull", image], { stdio: ["ignore", "ignore", "pipe"] });
+  if (r.status !== 0) throw new AuditError(`falha ao baixar a imagem ${image}: ${(r.stderr || "").trim().slice(-400)}`);
+}
+
+function createContainer(port) {
+  log(`criando container SonarQube Community (${SONAR_IMAGE}) na porta ${port}...`);
+  const r = docker(
+    "run", "-d", "--name", CONTAINER_NAME, "--network", NETWORK_NAME,
+    "-p", `127.0.0.1:${port}:9000`,
+    "-e", "SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true",
+    "-v", `${VOLUMES.data}:/opt/sonarqube/data`,
+    "-v", `${VOLUMES.extensions}:/opt/sonarqube/extensions`,
+    "-v", `${VOLUMES.logs}:/opt/sonarqube/logs`,
+    SONAR_IMAGE,
+  );
+  if (r.status !== 0) throw new AuditError(`falha ao criar o container: ${r.stderr}`);
+}
+
 // Garante o container rodando e `UP`. Retorna { baseUrl, port, startedByUs }.
 export async function ensureServer(preferredPort = DEFAULT_PORT) {
+  ensureImage(SONAR_IMAGE);
   docker("network", "create", NETWORK_NAME); // idempotente (falha se já existe)
-  let st = containerState();
-  let port;
-  let startedByUs = false;
+  const st = containerState();
+  let plan = planContainer(st);
+  let port = st?.port;
+  let startedByUs = plan !== "reuse";
 
-  if (st?.running) {
-    port = st.port;
-  } else if (st) {
+  if (plan === "recreate") {
+    log(st.image !== SONAR_IMAGE
+      ? `container usa ${st.image}; recriando com ${SONAR_IMAGE} (os volumes preservam os dados; o SonarQube migra o banco)...`
+      : "container sem porta publicada; recriando...");
+    docker("rm", "-f", CONTAINER_NAME);
+    plan = "create";
+  }
+  if (plan === "start") {
     log("iniciando container SonarQube existente...");
     const r = docker("start", CONTAINER_NAME);
-    if (r.status === 0) {
-      port = st.port;
-      startedByUs = true;
-    } else if (/port is already allocated|address already in use/i.test(r.stderr || "")) {
+    if (r.status !== 0) {
+      if (!/port is already allocated|address already in use/i.test(r.stderr || "")) throw new AuditError(`falha ao iniciar o container: ${r.stderr}`);
       // porta original ocupada: recria o container (os volumes nomeados preservam os dados) em porta livre
-      log(`porta ${st.port} ocupada; recriando o container em outra porta...`);
+      log(`porta ${port} ocupada; recriando o container em outra porta...`);
       docker("rm", "-f", CONTAINER_NAME);
-      st = null;
-    } else {
-      throw new AuditError(`falha ao iniciar o container: ${r.stderr}`);
+      plan = "create";
     }
   }
-  if (!st) {
+  if (plan === "create") {
     port = await pickPort(preferredPort);
-    log(`criando container SonarQube Community (${SONAR_IMAGE}) na porta ${port}; o primeiro uso baixa a imagem e demora...`);
-    const r = docker(
-      "run", "-d", "--name", CONTAINER_NAME, "--network", NETWORK_NAME,
-      "-p", `127.0.0.1:${port}:9000`,
-      "-e", "SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true",
-      "-v", `${VOLUMES.data}:/opt/sonarqube/data`,
-      "-v", `${VOLUMES.extensions}:/opt/sonarqube/extensions`,
-      "-v", `${VOLUMES.logs}:/opt/sonarqube/logs`,
-      SONAR_IMAGE,
-    );
-    if (r.status !== 0) throw new AuditError(`falha ao criar o container: ${r.stderr}`);
-    startedByUs = true;
+    createContainer(port);
   }
 
   const baseUrl = `http://127.0.0.1:${port}`;
@@ -113,8 +148,10 @@ function serverFailure(reason) {
   const logs = docker("logs", "--tail", "30", CONTAINER_NAME);
   return new AuditError(
     `${reason}.\nÚltimos logs:\n${(logs.stdout || "") + (logs.stderr || "")}\n` +
-    "Dica: o Elasticsearch embutido exige `vm.max_map_count >= 262144` no host " +
-    "(Linux/WSL2: `sudo sysctl -w vm.max_map_count=262144`) e ~2-4 GB de RAM livres.",
+    "Dicas: o Elasticsearch embutido exige `vm.max_map_count >= 262144` no host " +
+    "(Linux/WSL2: `sudo sysctl -w vm.max_map_count=262144`) e ~2-4 GB de RAM livres. " +
+    "Se a imagem foi rebaixada para uma versão anterior, o banco não volta de versão: " +
+    `remova os volumes (docker rm -f ${CONTAINER_NAME}; docker volume rm ${Object.values(VOLUMES).join(" ")}) e rode novamente.`,
   );
 }
 
@@ -125,56 +162,75 @@ export function stopServer() {
 // ---------------------------------------------------------------------------
 // Scanner
 // ---------------------------------------------------------------------------
-function findJavaBinaries(root) {
-  const candidates = ["target/classes", "build/classes/java/main", "build/classes", "out/production"];
-  return candidates.filter((c) => fs.existsSync(path.join(root, c)));
-}
-
-// Executa o scanner; retorna { ceTaskId, javaBinaries: "project"|"empty"|"n/a" }.
-export function runScanner({ projectRoot, projectKey, token, hasJava }) {
-  const binaries = findJavaBinaries(projectRoot);
+// Executa o scanner em container. Retorna { ceTaskId, javaBinaries: "project"|"empty"|"n/a", startedAt }.
+//   hostUrl/network/addHost: modo Docker usa a rede do servidor local; modo servidor usa a URL do servidor
+//   (localhost reescrito para host.docker.internal) na rede padrão.
+//   java: { binaries: [rel...] (classes compiladas no projeto), libraries: [abs...] (jars) }
+export function runScanner({
+  projectRoot, projectKey, token, hasJava = false, hostUrl = `http://${CONTAINER_NAME}:9000`, network = NETWORK_NAME, addHost = false,
+  projectProps = {}, exclusions = [], java = { binaries: [], libraries: [] }, timeoutMs = SCANNER_TIMEOUT_MS,
+}) {
+  ensureImage(SCANNER_IMAGE);
+  // Diretório de trabalho do scanner no host: permite ler o report-task.txt ao final.
+  const keyDir = path.join(WORK_ROOT, projectKey);
+  const workDir = path.join(keyDir, "scannerwork");
+  fs.rmSync(workDir, { recursive: true, force: true });
+  fs.mkdirSync(workDir, { recursive: true });
+  fs.chmodSync(workDir, 0o777); // o scanner roda com outro uid dentro do container
   const mounts = [
     "--mount", `type=bind,src=${projectRoot},dst=/usr/src,readonly`,
+    "--mount", `type=bind,src=${workDir},dst=/scannerwork`,
+    "--mount", `type=volume,src=${SCANNER_CACHE_VOLUME},dst=${SCANNER_USER_HOME}`,
   ];
-  const props = [
-    `-Dsonar.projectKey=${projectKey}`,
-    "-Dsonar.sources=.",
-    "-Dsonar.sourceEncoding=UTF-8",
-    "-Dsonar.scm.disabled=true",
-    "-Dsonar.working.directory=/tmp/.scannerwork",
-    `-Dsonar.host.url=http://${CONTAINER_NAME}:9000`,
-  ];
-  const exclusions = [
-    ...EXCLUDE_DIRS.map((d) => `**/${d}/**`),
-    ...EXCLUDE_FILE_GLOBS,
-    ...gitignoreToSonarExclusions(projectRoot),
-  ];
-  props.push(`-Dsonar.exclusions=${exclusions.join(",")}`);
+
+  const m2 = path.join(os.homedir(), ".m2", "repository");
+  const mapped = containerPaths({ projectRoot, binariesRel: java.binaries, libraries: java.libraries, m2Dir: fs.existsSync(m2) ? m2 : null });
+  if (mapped.libraries.some((l) => l.startsWith("/m2/"))) mounts.push("--mount", `type=bind,src=${m2},dst=/m2,readonly`);
+  if (mapped.dropped) log(`${mapped.dropped} biblioteca(s) fora de ~/.m2 e do projeto não foram informadas ao scanner`);
 
   let javaBinaries = "n/a";
+  let binaries = mapped.binaries;
   if (hasJava) {
-    if (binaries.length) {
-      props.push(`-Dsonar.java.binaries=${binaries.map((b) => `/usr/src/${b}`).join(",")}`);
-      javaBinaries = "project";
-    } else {
+    if (binaries.length || "sonar.java.binaries" in projectProps) javaBinaries = "project";
+    else {
       const empty = path.join(WORK_ROOT, "empty-bin");
       fs.mkdirSync(empty, { recursive: true });
       mounts.push("--mount", `type=bind,src=${empty},dst=/opt/empty-bin,readonly`);
-      props.push("-Dsonar.java.binaries=/opt/empty-bin");
+      binaries = ["/opt/empty-bin"];
       javaBinaries = "empty";
     }
   }
 
-  log("executando sonar-scanner (pode levar alguns minutos)...");
-  const r = docker(
-    "run", "--rm", "--network", NETWORK_NAME,
-    "-e", `SONAR_TOKEN=${token}`,
-    ...mounts, SCANNER_IMAGE, ...props,
-  );
-  const out = `${r.stdout || ""}\n${r.stderr || ""}`;
-  if (r.status !== 0) {
-    throw new AuditError(`sonar-scanner falhou (código ${r.status}):\n${out.split("\n").slice(-25).join("\n")}`);
+  const { overrides, full } = buildScannerProps({
+    projectProps, projectKey, hostUrl, workingDir: "/scannerwork", exclusions, javaBinaries: binaries, javaLibraries: mapped.libraries,
+  });
+  let args = scannerArgs(overrides);
+  if (exceedsArgsLimit(args)) {
+    const file = path.join(keyDir, "scanner.properties");
+    fs.writeFileSync(file, serializeProperties(full));
+    mounts.push("--mount", `type=bind,src=${file},dst=/scanner/scanner.properties,readonly`);
+    args = ["-Dproject.settings=/scanner/scanner.properties"];
+    log("muitas propriedades para a linha de comando: usando um scanner.properties mesclado");
   }
-  const m = /api\/ce\/task\?id=([\w-]+)/.exec(out);
-  return { ceTaskId: m ? m[1] : null, javaBinaries };
+
+  const name = `${SCANNER_CONTAINER_PREFIX}-${process.pid}`;
+  docker("rm", "-f", name); // sobra de uma execução anterior com o mesmo pid
+  log(`executando sonar-scanner (pode levar alguns minutos; limite ${Math.round(timeoutMs / 60000)} min)...`);
+  const startedAt = Date.now();
+  const r = run("docker", [
+    "run", "--rm", "--name", name, ...(network ? ["--network", network] : []), ...(addHost ? ["--add-host=host.docker.internal:host-gateway"] : []),
+    "-e", `SONAR_TOKEN=${token}`,
+    "-e", `SONAR_USER_HOME=${SCANNER_USER_HOME}`,
+    ...mounts, SCANNER_IMAGE, ...args,
+  ], { timeout: timeoutMs, killSignal: "SIGKILL" });
+  if (r.error?.code === "ETIMEDOUT" || (r.signal && r.status === null)) {
+    docker("rm", "-f", name);
+    throw new AuditError(
+      `o sonar-scanner excedeu o limite de ${Math.round(timeoutMs / 60000)} min e foi encerrado. ` +
+      "Para projetos grandes, aumente o limite com `--scanner-timeout <minutos>`.",
+    );
+  }
+  const out = `${r.stdout || ""}\n${r.stderr || ""}`;
+  if (r.status !== 0) throw scannerFailure({ code: r.status, output: out, projectKey });
+  return { ceTaskId: ceTaskIdFrom(out, workDir), javaBinaries, startedAt };
 }

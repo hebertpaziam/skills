@@ -1,0 +1,18 @@
+{
+  "rule": {
+    "key": "java:S2119",
+    "name": "\"Random\" objects should be reused",
+    "type": "BUG",
+    "severity": "CRITICAL",
+    "descriptionSections": [
+      {
+        "key": "how_to_fix",
+        "content": "<p>Define and reuse the <code>Random</code> object.</p>\n\n<h4>Noncompliant code example</h4>\n<pre data-diff-id=\"1\" data-diff-type=\"noncompliant\">\nclass MyClass {\n\n    public void doSomethingCommon() {\n      Random random = new Random();        // Noncompliant - new instance created with each invocation\n      int rValue = random.nextInt();\n    }\n}\n</pre>\n<h4>Compliant solution</h4>\n<pre data-diff-id=\"1\" data-diff-type=\"compliant\">\nclass MyClass {\n    private Random random = new Random();  // Compliant\n\n    public void doSomethingCommon() {\n      int rValue = this.random.nextInt();\n    }\n}\n</pre>"
+      },
+      {
+        "key": "root_cause",
+        "content": "<p>Creating a new <code>Random</code> object each time a random value is needed is inefficient and may produce numbers that are not random, depending\non the JDK. For better efficiency and randomness, create a single <code>Random</code>, store it, and reuse it.</p>\n<p>The <code>Random()</code> constructor tries to set the seed with a distinct value every time. However, there is no guarantee that the seed will be\nrandomly or uniformly distributed. Some JDK will use the current time as seed, making the generated numbers not random.</p>\n<p>This rule finds cases where a new <code>Random</code> is created each time a method is invoked.</p>\n<h3>Exceptions</h3>\n<p>This rule doesn’t apply to classes that use a <code>Random</code> in their constructors, the static <code>main</code> function, field initializers,\nor class initializer blocks and nowhere else.</p>"
+      }
+    ]
+  }
+}
