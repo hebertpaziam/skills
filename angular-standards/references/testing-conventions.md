@@ -1,3 +1,4 @@
+<!-- portable: web -->
 # Testing Conventions (Angular Logic)
 
 ## When to Use
@@ -43,7 +44,7 @@ Spies must be created **inside the `it()` block** where the verification is need
 ```ts
 // ✅ CORRECT: spy is punctual, only affects this test
 it('should call search on submit', () => {
-  const spy = jest.spyOn(service, 'search'); // adapte ao runner do projeto
+  const spy = jest.spyOn(service, 'search'); // adapt to the project's runner
   component.onSubmit();
   expect(spy).toHaveBeenCalledWith(expectedParams);
 });
@@ -59,7 +60,7 @@ it('should update results after search', () => {
 ```ts
 // ❌ WRONG: global stub kills the service for the entire suite
 beforeEach(() => {
-  const mockService = { search: jest.fn().mockReturnValue(of([])) }; // adapte ao runner do projeto
+  const mockService = { search: jest.fn().mockReturnValue(of([])) }; // adapt to the project's runner
   TestBed.configureTestingModule({
     providers: [{ provide: SearchService, useValue: mockService }],
   });
@@ -109,7 +110,7 @@ When configuring `TestBed` for component tests:
 
 - **NEVER** use `CUSTOM_ELEMENTS_SCHEMA` or `NO_ERRORS_SCHEMA` to suppress unknown element errors.
 - **NEVER** create stub/mock components to replace child components.
-- **ALWAYS** import the real child components used in the template (standalone components go in `imports`, non-standalone in `declarations`).
+- **ALWAYS** import the real child components used in the template (components are standalone and go in `imports`).
 - **ALWAYS** import `RouterOutlet` from `@angular/router` when the template uses `<router-outlet>`.
 - **ALWAYS** provide `provideHttpClient()` and `provideHttpClientTesting()` when any imported component or its dependency tree requires `HttpClient`.
 - **ALWAYS** provide `provideRouter([...])` when the component or its children depend on Router services.
@@ -123,23 +124,61 @@ import { provideRouter, RouterOutlet } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 
-import { AppComponent } from './app.component';
-import { HeaderNavBarComponent } from '../components/header-nav-bar/header-nav-bar';
+import { App } from './app';
+import { HeaderNavBar } from '../components/header-nav-bar/header-nav-bar';
 
-describe('AppComponent', () => {
+describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AppComponent],
-      imports: [
-        RouterOutlet,
-        HeaderNavBarComponent,
-      ],
-      providers: [
-        provideRouter([]),
-        provideHttpClient(),
-        provideHttpClientTesting(),
-      ],
+      imports: [App, RouterOutlet, HeaderNavBar],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
+  });
+});
+```
+
+## Testing Inputs and Outputs
+
+Drive a component through its public API: set `input`s with `setInput`, listen to `output`s as observables. No `fixture.detectChanges()` and no logic inside `subscribe`.
+
+- `input`: `fixture.componentRef.setInput('order', order)`, then `await fixture.whenStable()`, then assert on the `computed` or the state it feeds.
+- `output`: create the promise first with `firstValueFrom(outputToObservable(component.selected))`, trigger the action, then `expect(await emitted)`.
+
+```ts
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { outputToObservable } from '@angular/core/rxjs-interop';
+import { firstValueFrom } from 'rxjs';
+
+import { OrderCard } from './order-card';
+import { generateOrder } from '../orders/order.generator';
+
+describe('OrderCard', () => {
+  let fixture: ComponentFixture<OrderCard>;
+  let component: OrderCard;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [OrderCard] }).compileComponents();
+    fixture = TestBed.createComponent(OrderCard);
+    component = fixture.componentInstance;
+  });
+
+  it('should count the items of the order input', async () => {
+    const order = generateOrder();
+
+    fixture.componentRef.setInput('order', order);
+    await fixture.whenStable();
+
+    expect(component.itemCount()).toBe(order.lineItems.length);
+  });
+
+  it('should emit the order id when selected', async () => {
+    const order = generateOrder();
+    fixture.componentRef.setInput('order', order);
+    const emitted = firstValueFrom(outputToObservable(component.selected));
+
+    component.select();
+
+    expect(await emitted).toBe(order.id);
   });
 });
 ```
@@ -150,7 +189,7 @@ describe('AppComponent', () => {
 - `testing-signals` covers signal-specific testing patterns.
 - `testing-services` covers service dependency and HTTP testing patterns.
 - `testing-guards-pipes` covers guards, pipes, and interceptors.
-- `component-harnesses` and `router-testing` cover UI and navigation exceptions when the scope requires it.
+- [testing-tools.md](testing-tools.md) covers harnesses and router tests for UI and navigation exceptions when the scope requires it.
 
 ## Procedure
 

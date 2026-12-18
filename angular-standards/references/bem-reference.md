@@ -1,3 +1,4 @@
+<!-- portable: web -->
 # BEM Reference Guide — SCSS Nested Syntax
 
 ## Convention
@@ -192,7 +193,7 @@ Before creating a new class, consult:
 - `5-objects/_grid.scss` — layout and grid
 - `5-objects/_buttons.scss` — buttons
 - `5-objects/_forms.scss` — forms
-- Catalog at `utility-classes.md`
+- Catalog: the project's own utility layer (see [component-styles.md](component-styles.md))
 
 ### 5. kebab-case naming
 

@@ -112,6 +112,7 @@ Use the **real service** with `provideHttpClientTesting()` to intercept and cont
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
+import { firstValueFrom } from 'rxjs';
 import { faker } from '@faker-js/faker';
 import { UserService } from './user.service';
 
@@ -134,43 +135,36 @@ describe('UserService', () => {
     httpMock.verify(); // ensure no outstanding requests
   });
 
-  it('should fetch users from API', (done) => {
+  it('should fetch users from API', async () => {
     const expectedUsers = [generateUser(), generateUser()];
 
-    service.getUsers().subscribe((users) => {
-      expect(users).toEqual(expectedUsers);
-      done();
-    });
-
+    const result = firstValueFrom(service.getUsers());
     const req = httpMock.expectOne('/api/users');
     expect(req.request.method).toBe('GET');
     req.flush(expectedUsers);
+
+    expect(await result).toEqual(expectedUsers);
   });
 
-  it('should send POST with correct body', (done) => {
+  it('should send POST with correct body', async () => {
     const newUser = generateUser();
 
-    service.createUser(newUser).subscribe((result) => {
-      expect(result.id).toBeTruthy();
-      done();
-    });
-
+    const result = firstValueFrom(service.createUser(newUser));
     const req = httpMock.expectOne('/api/users');
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(newUser);
     req.flush({ ...newUser, id: faker.string.uuid() });
+
+    expect((await result).id).toBeTruthy();
   });
 
-  it('should handle 500 error gracefully', (done) => {
-    service.getUsers().subscribe({
-      error: (err) => {
-        expect(err.status).toBe(500);
-        done();
-      },
-    });
+  it('should handle 500 error gracefully', async () => {
+    const result = firstValueFrom(service.getUsers());
+    httpMock
+      .expectOne('/api/users')
+      .flush('Server Error', { status: 500, statusText: 'Internal Server Error' });
 
-    const req = httpMock.expectOne('/api/users');
-    req.flush('Server Error', { status: 500, statusText: 'Internal Server Error' });
+    await expect(result).rejects.toMatchObject({ status: 500 });
   });
 });
 ```
@@ -193,7 +187,7 @@ describe('NotificationService', () => {
   });
 
   it('should track notification sent event', () => {
-    const spy = jest.spyOn(analyticsService, 'track'); // adapte ao runner do projeto
+    const spy = jest.spyOn(analyticsService, 'track'); // adapt to the project's runner
     const notification = generateNotification();
 
     service.send(notification);
@@ -234,12 +228,13 @@ describe('ApiService', () => {
     service = TestBed.inject(ApiService);
   });
 
-  it('should prepend base URL to requests', (done) => {
+  it('should prepend base URL to requests', async () => {
     const httpMock = TestBed.inject(HttpTestingController);
 
-    service.get('/users').subscribe(() => done());
-
+    const result = firstValueFrom(service.get('/users'));
     httpMock.expectOne(`${baseUrl}/users`).flush([]);
+
+    expect(await result).toEqual([]);
   });
 });
 ```

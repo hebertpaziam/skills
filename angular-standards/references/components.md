@@ -1,130 +1,62 @@
 # Components
 
-Angular components are the fundamental building blocks of an application. Each component consists of a TypeScript class with behaviors, an HTML template, and a CSS selector.
+Official docs: https://angular.dev/guide/components
 
-## Component Definition
+Covers components, signal inputs/outputs/models, host elements and template control flow.
 
-Use the `@Component` decorator to define a component's metadata.
+## House rules
+
+- Standalone by default; never write `standalone: true` (default since v19; on older versions check the project).
+- No `Component` suffix on class names (`UserCard`, not `UserCardComponent`) unless the project is configured that way.
+- `ChangeDetectionStrategy.OnPush` always. Signals for all state; `computed` instead of getters and setters.
+- Keep components small and focused: extract logic into services or child components; no complex logic in templates, use `computed`.
+- Create the `.spec.ts` when there is logic to test, following [testing-conventions.md](testing-conventions.md).
+- Styles and template classes follow [component-styles.md](component-styles.md).
+
+## Inputs, outputs and models
+
+- Use `input()`, `input.required<T>()`, `output<T>()` and `model()`. Never `@Input`, `@Output` or `EventEmitter`.
+- Required data is `input.required()`, so a missing binding fails at build time.
+- Input `transform` functions are pure and statically analyzable (`booleanAttribute`, `numberAttribute`).
+- Output names are camelCase without an `on` prefix (`valueChanged`) and never collide with native DOM events (`click`, `submit`). Input names never collide with DOM properties (`id`, `title`).
+- Do not expose `aria-*` or helper text as inputs; keep accessibility internal to the component.
+
+## Host element
+
+- Bind through the `host` key in the metadata; never `@HostBinding` or `@HostListener`.
+- Read static host attributes with `inject(new HostAttributeToken('type'))` (it throws if the attribute is missing, unless `{ optional: true }`).
+- Collisions between a host binding and a consumer binding: static vs static, the consumer wins; static vs dynamic, the dynamic wins; dynamic vs dynamic, the component's host binding wins.
+
+## Template control flow
+
+- Use `@if`, `@for` and `@switch`; never `*ngIf`, `*ngFor`. `@if (user.settings(); as settings)` aliases the result.
+- `@for` requires `track` with a stable identity (`item.id`), not `$index` for lists that reorder. Add `@empty` when an empty state exists.
+- `@switch` compares with `===` and has no fallthrough. For union types, end with `@default never;` so a new member fails the build.
+- Prefer `[class.x]` and `[style.x]` bindings over `ngClass` and `ngStyle`. Use `NgOptimizedImage` for static images.
+
+## Example
 
 ```ts
 @Component({
-  selector: 'app-profile',
+  selector: 'app-user-card',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.active]': 'active()', '(keydown.enter)': 'select()' },
   template: `
-    <img src="profile.jpg" alt="Profile photo" />
-    <button (click)="save()">Save</button>
-  `,
-  styles: `
-    img {
-      border-radius: 50%;
+    @for (tag of tags(); track tag.id) {
+      <span>{{ tag.label }}</span>
+    } @empty {
+      <span>No tags</span>
     }
   `,
 })
-export class Profile {
-  save() {
-    /* ... */
+export class UserCard {
+  readonly name = input.required<string>();
+  readonly active = input(false, { transform: booleanAttribute });
+  readonly tags = input<ITag[]>([]);
+  readonly selected = output<string>();
+
+  select(): void {
+    this.selected.emit(this.name());
   }
 }
 ```
-
-## Metadata Options
-
-- `selector`: The CSS selector that identifies this component in templates.
-- `template`: Inline HTML template (preferred for small templates).
-- `templateUrl`: Path to an external HTML file.
-- `styles`: Inline CSS styles.
-- `styleUrl` / `styleUrls`: Path(s) to external CSS file(s).
-- `imports`: Lists the components, directives, or pipes used in this component's template.
-
-## Using Components
-
-To use a component, add it to the `imports` array of the consuming component and use its selector in the template.
-
-```ts
-@Component({
-  selector: 'app-root',
-  imports: [Profile],
-  template: `<app-profile />`,
-})
-export class App {}
-```
-
-## Template Control Flow
-
-Angular uses built-in blocks for conditional rendering and loops.
-
-### Conditional Rendering (`@if`)
-
-Use `@if` to conditionally show content. You can include `@else if` and `@else` blocks.
-
-```html
-@if (user.isAdmin) {
-<admin-dashboard />
-} @else if (user.isModerator) {
-<mod-dashboard />
-} @else {
-<standard-dashboard />
-}
-```
-
-**Result aliasing**: Save the result of the expression for reuse.
-
-```html
-@if (user.settings(); as settings) {
-<p>Theme: {{ settings.theme }}</p>
-}
-```
-
-### Loops (`@for`)
-
-The `@for` block iterates over collections. The `track` expression is **required** for performance and DOM reuse.
-
-```html
-<ul>
-  @for (item of items(); track item.id; let i = $index, total = $count) {
-  <li>{{ i + 1 }}/{{ total }}: {{ item.name }}</li>
-  } @empty {
-  <li>No items to display.</li>
-  }
-</ul>
-```
-
-**Implicit Variables**: `$index`, `$count`, `$first`, `$last`, `$even`, `$odd`.
-
-### Switching Content (`@switch`)
-
-The `@switch` block renders content based on a value. It uses strict equality (`===`) and has **no fallthrough**.
-
-```html
-@switch (status()) { @case ('loading') { <app-spinner /> } @case ('error') { <app-error-msg /> }
-@case ('success') { <app-data-grid /> } @default {
-<p>Unknown status</p>
-} }
-```
-
-**Exhaustive Type Checking**: Use `@default never;` to ensure all cases of a union type are handled.
-
-```html
-@switch (state) { @case ('on') { ... } @case ('off') { ... } @default never; // Errors if a new
-state like 'standby' is added }
-```
-
-## Core Concepts
-
-- **Host Element**: The DOM element that matches the component's selector.
-- **View**: The DOM rendered by the component's template inside the host element.
-- **Standalone**: By default, components are standalone (since Angular 19, `standalone: true` is default). For older versions, `standalone: true` must be explicit or the component must be part of an `NgModule`.
-- **Component Tree**: Angular applications are structured as a tree of components, where each component can host child components.
-- **Component Naming**: Do not add suffixes the `Component` suffix for Component classes (e.g., AppComponent) unless the project has been configured to use that naming configuration.
-
-## Project Rules
-
-- Standalone by default. Do not set `standalone: true` explicitly.
-- Always use `ChangeDetectionStrategy.OnPush`.
-- Use Signals for all component state.
-- Use native control flow (`@if`, `@for`, `@switch`).
-- Prefer `class` and `style` bindings over `ngClass` and `ngStyle`.
-- When modifying component styles or template classes, follow [component-styles.md](component-styles.md).
-- Properties and methods must follow the ordering defined in the skill.
-- Components should be small and focused; extract responsibilities into services or child components.
-- Avoid complex logic in templates; prefer `computed`.
-- Always create the corresponding `.spec.ts` file and follow [testing-conventions.md](testing-conventions.md) for unit tests.

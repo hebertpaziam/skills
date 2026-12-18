@@ -62,7 +62,7 @@ import { signal, effect } from '@angular/core';
 describe('LoggingEffect', () => {
   it('should call logger when value changes', async () => {
     const value = signal('initial');
-    const logger = jest.fn(); // adapte ao runner do projeto
+    const logger = jest.fn(); // adapt to the project's runner
 
     TestBed.runInInjectionContext(() => {
       effect(() => {

@@ -13,23 +13,40 @@ This guide covers patterns for testing Angular functional guards, pipes, and HTT
 
 Functional guards are plain functions that run in an injection context. Use `TestBed.runInInjectionContext()` to test them.
 
-### Route Guard with Signal-based State
+### Redirecting Guard with Signal-based State
+
+Guards redirect by returning `router.parseUrl(...)` (see [routing.md](routing.md)), never by calling `navigate`. The Router is platform infrastructure, so it is stubbed with `useValue`; the stub returns a sentinel `UrlTree` and the test checks the result and the URL passed to `parseUrl`.
+
+```ts
+// auth.guard.ts
+export const authGuard: CanActivateFn = () => {
+  const router = inject(Router);
+  return inject(AuthStore).isAuthenticated() ? true : router.parseUrl('/login');
+};
+```
 
 ```ts
 import { TestBed } from '@angular/core/testing';
-import { Router } from '@angular/router';
-import { faker } from '@faker-js/faker';
+import { ActivatedRouteSnapshot, Data, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { authGuard } from './auth.guard';
 import { AuthStore } from '../stores/auth.store';
 
+// RouterStateSnapshot has no usable public constructor: this helper holds the only cast.
+function createRouterState(url: string): RouterStateSnapshot {
+  return { url } as RouterStateSnapshot;
+}
+
 describe('authGuard', () => {
+  const loginTree = new UrlTree();
+  const route = new ActivatedRouteSnapshot();
+  const state = createRouterState('/orders');
   let authStore: AuthStore;
   let router: Router;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        { provide: Router, useValue: { navigate: jest.fn() } }, // adapte ao runner do projeto
+        { provide: Router, useValue: { parseUrl: jest.fn().mockReturnValue(loginTree) } }, // adapt to the project's runner
       ],
     });
     authStore = TestBed.inject(AuthStore);
@@ -39,7 +56,7 @@ describe('authGuard', () => {
   it('should allow access when user is authenticated', () => {
     authStore.setAuthenticated(true);
 
-    const result = TestBed.runInInjectionContext(() => authGuard());
+    const result = TestBed.runInInjectionContext(() => authGuard(route, state));
 
     expect(result).toBe(true);
   });
@@ -47,41 +64,61 @@ describe('authGuard', () => {
   it('should redirect to login when user is not authenticated', () => {
     authStore.setAuthenticated(false);
 
-    const result = TestBed.runInInjectionContext(() => authGuard());
+    const result = TestBed.runInInjectionContext(() => authGuard(route, state));
 
-    expect(result).toBe(false);
-    expect(router.navigate).toHaveBeenCalledWith(['/login']);
+    expect(result).toBe(loginTree);
+    expect(router.parseUrl).toHaveBeenCalledWith('/login');
   });
 });
 ```
 
 ### Guard with ActivatedRouteSnapshot
 
+Build the route with `Object.assign(new ActivatedRouteSnapshot(), { data })`, with no cast. The guard here follows the same rule: allow or return a `UrlTree`.
+
 ```ts
-import { ActivatedRouteSnapshot } from '@angular/router';
+function createRoute(data: Data): ActivatedRouteSnapshot {
+  return Object.assign(new ActivatedRouteSnapshot(), { data });
+}
 
 describe('roleGuard', () => {
+  const forbiddenTree = new UrlTree();
+  const state = createRouterState('/admin');
+  let authStore: AuthStore;
+  let router: Router;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: Router, useValue: { parseUrl: jest.fn().mockReturnValue(forbiddenTree) } },
+      ],
+    });
+    authStore = TestBed.inject(AuthStore);
+    router = TestBed.inject(Router);
+  });
+
   it('should allow access when user has required role', () => {
-    const route = { data: { requiredRole: 'admin' } } as unknown as ActivatedRouteSnapshot;
-    const authStore = TestBed.inject(AuthStore);
+    const route = createRoute({ requiredRole: 'admin' });
     authStore.setRole('admin');
 
-    const result = TestBed.runInInjectionContext(() => roleGuard(route));
+    const result = TestBed.runInInjectionContext(() => roleGuard(route, state));
 
     expect(result).toBe(true);
   });
 
-  it('should deny access when user lacks required role', () => {
-    const route = { data: { requiredRole: 'admin' } } as unknown as ActivatedRouteSnapshot;
-    const authStore = TestBed.inject(AuthStore);
+  it('should redirect when user lacks required role', () => {
+    const route = createRoute({ requiredRole: 'admin' });
     authStore.setRole('viewer');
 
-    const result = TestBed.runInInjectionContext(() => roleGuard(route));
+    const result = TestBed.runInInjectionContext(() => roleGuard(route, state));
 
-    expect(result).toBe(false);
+    expect(result).toBe(forbiddenTree);
+    expect(router.parseUrl).toHaveBeenCalledWith('/forbidden');
   });
 });
 ```
+
+The sentinel check proves the guard returns a redirect and which URL it asked for. The real URL it produces is covered by a navigation test (see [testing-tools.md](testing-tools.md)).
 
 ### Guard that Returns Observable
 
@@ -90,10 +127,11 @@ import { firstValueFrom } from 'rxjs';
 
 describe('asyncGuard', () => {
   it('should resolve to true when permission is granted', async () => {
-    const permissionService = TestBed.inject(PermissionService);
+    const route = new ActivatedRouteSnapshot();
+    const state = createRouterState('/reports');
     // Setup: ensure permission is granted in the real service state
 
-    const result$ = TestBed.runInInjectionContext(() => asyncGuard());
+    const result$ = TestBed.runInInjectionContext(() => asyncGuard(route, state));
     const result = await firstValueFrom(result$);
 
     expect(result).toBe(true);
@@ -183,6 +221,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import { authInterceptor } from './auth.interceptor';
 import { AuthStore } from '../stores/auth.store';
 
@@ -252,29 +291,24 @@ describe('errorInterceptor', () => {
     httpMock.verify();
   });
 
-  it('should retry once on 500 error then propagate', (done) => {
-    httpClient.get('/api/data').subscribe({
-      error: (err) => {
-        expect(err.status).toBe(500);
-        done();
-      },
-    });
+  it('should retry once on 500 error then propagate', async () => {
+    const result = firstValueFrom(httpClient.get('/api/data'));
 
     // First attempt
     httpMock.expectOne('/api/data').flush(null, { status: 500, statusText: 'Error' });
     // Retry attempt
     httpMock.expectOne('/api/data').flush(null, { status: 500, statusText: 'Error' });
+
+    await expect(result).rejects.toMatchObject({ status: 500 });
   });
 
-  it('should pass through successful responses', (done) => {
+  it('should pass through successful responses', async () => {
     const expectedData = { id: faker.string.uuid() };
 
-    httpClient.get('/api/data').subscribe((data) => {
-      expect(data).toEqual(expectedData);
-      done();
-    });
-
+    const result = firstValueFrom(httpClient.get('/api/data'));
     httpMock.expectOne('/api/data').flush(expectedData);
+
+    expect(await result).toEqual(expectedData);
   });
 });
 ```
@@ -282,11 +316,14 @@ describe('errorInterceptor', () => {
 ## Quality Checklist
 
 - Guards tested with `TestBed.runInInjectionContext()`.
-- Router stubbed with `useValue` in guard tests (platform infrastructure).
+- Router stubbed with `useValue` in guard tests (platform infrastructure): `parseUrl` returns a sentinel `UrlTree`.
+- Redirecting guards: assert the returned `UrlTree` and the URL passed to `parseUrl`, never `navigate`.
+- Guards called with `route` and `state`, as the router does.
 - State services kept real in guard tests for signal-based decisions.
 - Pipes without DI tested with plain `new Pipe()`.
 - Pipes with DI tested via `TestBed.runInInjectionContext()`.
 - Interceptors tested by making real `HttpClient` calls with `withInterceptors([...])`.
 - Interceptor tests verify request headers, body modifications, and error handling.
+- Observables awaited with `firstValueFrom`, no `done` callbacks.
 - `httpMock.verify()` in `afterEach` for interceptor tests.
 - All edge cases covered: null inputs, missing tokens, error responses.

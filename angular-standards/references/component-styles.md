@@ -1,3 +1,4 @@
+<!-- portable: web -->
 # Component Styles (SCSS, BEM + Toolbox)
 
 ## When to Use
@@ -29,7 +30,16 @@
 - Do not remove or restructure global styles, tokens, mixins, functions, or shared layers without explicit need.
 - Avoid loose selectors outside the main block; keep scope predictable.
 - If a global selector is unavoidable, document the reason and minimize its reach.
-- Before creating new utility classes, consult [utility-classes.md](utility-classes.md) — reuse existing project classes when possible.
+- Before creating a class or using inline styles, look for the project's own utility catalog (for example the ITCSS `objects`/`utilities` layer, classes prefixed `u-`) and reuse an existing class. Create one only when none fits.
+
+## View encapsulation
+
+Official docs: https://angular.dev/guide/components/styling
+
+- Keep the default `ViewEncapsulation.Emulated`. `None` makes the component's styles global; `ShadowDom` and `ExperimentalIsolatedShadowDom` isolate them. Use them only with a documented reason.
+- `:host` styles the host element; `:host-context(.theme-dark)` styles it based on an ancestor.
+- Do not use `::ng-deep` (discouraged by the Angular team, kept only for compatibility). If a global selector is unavoidable, document why.
+- External styles (`<link>`, CSS `@import`) are not affected by emulated encapsulation.
 
 ## Procedure
 
