@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Skills](https://img.shields.io/badge/Skills-4-brightgreen.svg)](#-skill-catalog)
-[![Reference Docs](https://img.shields.io/badge/Reference%20Docs-116-orange.svg)](#-skill-catalog)
+[![Reference Docs](https://img.shields.io/badge/Reference%20Docs-120-orange.svg)](#-skill-catalog)
 
 ---
 
@@ -33,7 +33,7 @@ They are **agent-agnostic** — designed to work with any AI assistant that supp
 | 🅰️ [angular-standards](./angular-standards/) | Angular code generation & architectural guidance — components, signals, forms, DI, routing, SSR, a11y, animations, styling (BEM/SCSS, Tailwind), testing (Vitest, Cypress) | 39 docs |
 | 🟦 [typescript-standards](./typescript-standards/) | TypeScript design standards — typing decisions, domain modeling, architecture (SOLID, GoF, KISS, YAGNI, LIFT), modules & boundaries | 30 docs |
 | 🔍 [sonarqube-audit](./sonarqube-audit/) | Codebase audit powered by a real SonarQube Community (Docker) — generates a Markdown report with phased action plan and issue diff between runs. Falls back to an approximate JS/TS-only mode without Docker | scripts |
-| 📝 [git-commit](./git-commit/) | Conventional Commits — auto-detects type/scope from diffs, intelligent staging, message generation | — |
+| 📝 [git-commit](./git-commit/) | Conventional Commits pipeline — repo context (commitlint, scopes, branch issue), preflight (secrets, conflict markers, debug), confirmed plan that splits commits only when the diff mixes concerns, validated messages, optional OpenSpec archive in its own commit. Stops at the commit | 4 docs |
 
 ---
 
@@ -46,17 +46,20 @@ graph TD
     SQ["🔍 sonarqube-audit<br/><i>real SonarQube (Docker) · full audit report</i>"]
     AG["🅰️ angular-standards<br/><i>components · signals · forms · routing</i>"]
     TS["🟦 typescript-standards<br/><i>typing · architecture · design principles</i>"]
-    GC["📝 git-commit<br/><i>conventional commits · auto staging</i>"]
+    GC["📝 git-commit<br/><i>preflight · split plan · validated commits</i>"]
+    OS["📋 OpenSpec<br/><i>optional · archive after commit</i>"]
 
     SQ -. "generates report" .-> AG
     SQ -. "generates report" .-> TS
     AG -- "loads" --> TS
     AG -- "delegates commits" --> GC
+    GC -. "asks to archive" .-> OS
 
     style SQ fill:#1a1a2e,stroke:#e94560,color:#fff
     style AG fill:#1a1a2e,stroke:#dd2476,color:#fff
     style TS fill:#1a1a2e,stroke:#3498db,color:#fff
     style GC fill:#1a1a2e,stroke:#2ecc71,color:#fff
+    style OS fill:#1a1a2e,stroke:#f1c40f,color:#fff
 ```
 
 > **Composition:** 🅰️ `angular-standards` loads 🟦 `typescript-standards` and delegates commits to 📝 `git-commit`
@@ -113,7 +116,8 @@ skills/
 │   └── references/
 │       └── report-template.md
 ├── 📝 git-commit/
-│   └── SKILL.md
+│   ├── SKILL.md
+│   └── references/                 # message-rules, preflight, splitting, integrations/openspec
 ├── LICENSE
 └── README.md
 ```
