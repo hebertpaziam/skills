@@ -1,29 +1,27 @@
-# Types runtime validation
+# Types: runtime validation
 
-## When to Use
+## Rules
 
-- Consume data from APIs, storage, environment, query strings, queues or any external boundary.
+- TypeScript types do not exist at runtime: validate everything that enters from outside (APIs, storage, environment, query strings, queues).
+- Validate at the boundary and convert to a safe internal shape once.
+- Centralize validation in dedicated parsers or adapters (or the project's schema library), not in scattered checks.
+- A parser returns the validated type through a guard or a schema; it never casts.
 
-## Local Rules
-
-- TypeScript types do not replace runtime validation.
-- Validate at input boundaries and convert to safe internal shapes.
-- Prefer centralizing boundary validation in dedicated adapters or parsers.
-- Do not spread partial parsing and inconsistent checks throughout the system.
-
-## Example
+## Do / Don't
 
 ```ts
+// ❌ casts the payload and trusts it
 function parseUser(input: unknown): IUser {
-  if (typeof input !== 'object' || input === null || !('id' in input)) {
+  return input as IUser;
+}
+
+// ✅ validates with a guard, fails loudly at the boundary
+export function parseUser(input: unknown): IUser {
+  if (!isUser(input)) {
     throw new Error('Invalid user payload');
   }
-
-  return { id: String((input as { id: unknown }).id) } as IUser;
+  return input;
 }
 ```
 
-## Quality Checklist
-
-- External boundaries were validated.
-- The system does not assume external data is already correct just because the type exists.
+`isUser` is the full guard from [types-narrowing-and-unknown.md](types-narrowing-and-unknown.md). Call the parser where data enters, and let internal code receive `IUser` only.

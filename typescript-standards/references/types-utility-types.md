@@ -1,16 +1,17 @@
-# Types utility types
+# Types: utility types
 
-## When to Use
+## Rules
 
-- Adapt existing shapes with `Partial`, `Pick`, `Omit`, `Record`, `Readonly` and similar utilities.
+- Prefer native utilities (`Partial`, `Pick`, `Omit`, `Record`, `Readonly`, `ReturnType`) when they state the transformation clearly.
+- Do not chain utilities until the type is unreadable.
+- When a transformation recurs and has a meaning, give the result a name.
 
-## Local Rules
+## Do / Don't
 
-- Prefer native utilities when they clearly express the desired transformation.
-- Do not chain utilities in a way that makes the type unreadable without real benefit.
-- If the transformation is recurrent and semantic, consider naming the resulting type.
+```ts
+// ❌ unreadable chain, repeated in three places
+type Input = Partial<Omit<Pick<IOrder, 'id' | 'status' | 'customerName'>, 'id'>>;
 
-## Quality Checklist
-
-- Utility types improved clarity.
-- No overly opaque final type.
+// ✅ named once, reused
+export type TOrderUpdate = Partial<Pick<IOrder, 'status' | 'customerName'>>;
+```

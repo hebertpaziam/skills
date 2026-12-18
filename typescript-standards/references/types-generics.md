@@ -1,18 +1,22 @@
-# Types generics
+# Types: generics
 
-## When to Use
+## Rules
 
-- Creating reusable APIs, typed helpers, or parametric contracts.
+- Use a generic only when the type truly varies and that variation must be propagated to the result.
+- Keep generics small and constrained (`T extends ...`), with names that say what they are (`TItem`, `TKey`) once there is more than one.
+- When an explicit union is enough, prefer it.
+- Never add a generic just to look flexible.
 
-## Local Rules
+## Do / Don't
 
-- Use generics when the type truly varies and that variation needs to be propagated.
-- Prefer small, constrained generics with clearly named parameters.
-- Do not introduce generics just to appear more flexible.
-- When an explicit union is sufficient, prefer the simpler form.
+```ts
+// ❌ the generic adds nothing: T is never related to the result
+function logValue<T>(value: T): void {
+  console.warn(value);
+}
 
-## Quality Checklist
-
-- The generic solves a real problem.
-- The signature remains readable.
-- There is no speculative generic complexity.
+// ✅ the variation is propagated to the result
+function firstBy<TItem, TKey extends keyof TItem>(items: readonly TItem[], key: TKey): TItem[TKey] | undefined {
+  return items[0]?.[key];
+}
+```

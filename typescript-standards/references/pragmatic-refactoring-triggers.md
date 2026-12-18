@@ -1,23 +1,23 @@
 # Pragmatic refactoring triggers
 
-## When to Use
+## Rules
 
-- Evaluate whether it is time to refactor types, modules, classes, or boundaries.
+- Refactor when the pain is present and recurring, not because a pattern fits in theory.
+- Real triggers:
+  - the same spot changes again and again, with growing friction;
+  - tests are hard to write because of coupling or mixed side effects;
+  - a contract is bloated or ambiguous;
+  - a class or module has too many responsibilities;
+  - conditionals keep growing for behavior variants;
+  - the same rule is duplicated at several points.
+- Without a trigger, leave it as it is.
 
-## Real Triggers
+## Do / Don't
 
-- Recurring changes at the same point with increasing friction.
-- Frequent testing difficulty due to coupling or mixed side effects.
-- Bloated and ambiguous contracts.
-- Class or module with too many responsibilities.
-- Growing conditionals for behavior variants.
-- Real duplication across multiple points with the same semantics.
+```ts
+// ❌ "a Strategy would be elegant here": no second variant exists yet
+class TaxStrategy {}
 
-## Local Rule
-
-- Refactor when the pain is present and recurring; not because a pattern theoretically fits.
-
-## Quality Checklist
-
-- The refactoring responded to a real pressure.
-- The final design became simpler or clearer.
+// ✅ a third country branch appeared in the same function: now a lookup table is justified
+const TAX_BY_COUNTRY: Record<string, number> = { BR: 0.17, US: 0.07, DE: 0.19 };
+```

@@ -1,17 +1,30 @@
-# Types errors and result shapes
+# Types: errors and result shapes
 
-## When to Use
+## Rules
 
-- Model return values of operations that can fail, domain errors and boundary responses.
+- State success and failure explicitly in contracts where failure is expected (validation, not found, denied).
+- Prefer narrow, predictable error shapes (a union of known reasons) over a generic error object.
+- Do not rely on exceptions alone for flows where expected failure is part of the contract; keep exceptions for the unexpected.
+- If the project already uses a `Result` type, follow it. If not, do not build an internal framework for it.
 
-## Local Rules
+## Do / Don't
 
-- Be explicit about success and failure in contracts that require it.
-- Prefer predictable and narrow shapes over overly generic error objects.
-- Do not use exceptions as the only mechanism in flows where expected failure is part of the contract.
-- If the project uses a `Result` pattern, maintain consistency; if it does not, do not introduce an internal framework without real need.
+```ts
+// ❌ failure is invisible in the signature
+function parseAge(input: string): number {
+  throw new Error('invalid age');
+}
 
-## Quality Checklist
+// ✅ failure is part of the contract, with known reasons
+export type TResult<TValue, TError> =
+  | { ok: true; value: TValue }
+  | { ok: false; error: TError };
 
-- Success and failure are clear in the contract.
-- The chosen format is consistent with the project's codebase.
+function parseAge(input: string): TResult<number, 'not-a-number' | 'out-of-range'> {
+  const age = Number(input);
+  if (Number.isNaN(age)) {
+    return { ok: false, error: 'not-a-number' };
+  }
+  return age < 0 || age > 150 ? { ok: false, error: 'out-of-range' } : { ok: true, value: age };
+}
+```

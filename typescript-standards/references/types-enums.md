@@ -1,21 +1,19 @@
-# Types enums
+# Types: enums
 
-## When to Use
+## Rules
 
-- Modeling closed sets of named values when an enum truly is the best choice.
+- Consider a literal union first. Use an enum only when it brings real clarity, interoperability or better semantics.
+- An enum lives alone in `<name>.enum.ts` (kebab-case): one enum per file, never inside implementation files (services, helpers, UI code, state stores).
+- The same file exports the label map of its values, named `<ENUM_NAME>_LABEL` and typed `Record<Enum, string>`, so a missing member fails the build.
 
-## Local Rules
-
-- Enums must live in dedicated enum files.
-- There must be only one enum per file.
-- Do not declare an enum inside implementation, service, helper, component, composable, store, or similar files.
-- Every enum must have a mapping structure in the same file that exposes the labels of its values.
-- Before creating an enum, evaluate whether a literal union type would solve it more simply.
-- Use an enum only when it brings real clarity, interoperability, or better semantics than literal unions.
-
-## Example
+## Do / Don't
 
 ```ts
+// ❌ enum declared next to implementation, no label map
+// user.service.ts
+enum UserStatus { ACTIVE, INACTIVE }
+
+// ✅ user-status.enum.ts
 export enum UserStatus {
   ACTIVE = 'ACTIVE',
   INACTIVE = 'INACTIVE',
@@ -27,10 +25,6 @@ export const USER_STATUS_LABEL: Record<UserStatus, string> = {
 };
 ```
 
-## Quality Checklist
+## Check
 
-- The enum exists for a real semantic reason.
-- The enum lives in a dedicated file.
-- There is only one enum in the file.
-- A label mapping structure for the enum values exists in the same file.
-- A simpler alternative with a union type was considered.
+- A simpler union such as `'active' | 'inactive'` was considered and rejected for a stated reason.

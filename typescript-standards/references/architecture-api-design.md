@@ -1,18 +1,27 @@
-# Architecture API design
+# Architecture: API design
 
-## When to Use
+## Rules
 
-- Define public functions, factories, builders, adapters, or modules consumed by other parts of the system.
+- A public API (functions, factories, builders, adapters, modules) is small, semantic and hard to misuse.
+- Name functions and parameters after the domain.
+- Up to three simple parameters stay positional. With more, with optional ones, or with parameters that always travel together, take one options object.
+- No boolean parameter that switches behavior: split into two functions, or use a union of named modes.
+- Do not build giant configuration objects when the case is simple.
 
-## Local Rules
+## Do / Don't
 
-- Public APIs should be small, semantic, and hard to misuse.
-- Name functions and arguments after the domain.
-- Prefer clear parameters over giant configuration objects when the case is simple.
-- Introduce an options object only when there is real complexity and cohesion among parameters.
+```ts
+// ❌ booleans flip the behavior; call sites read as "true, false"
+declare function sendEmail(to: string, subject: string, body: string, html: boolean, urgent: boolean): void;
 
-## Quality Checklist
+// ✅ options object, named modes
+export interface ISendEmailOptions {
+  to: string;
+  subject: string;
+  body: string;
+  format?: 'text' | 'html';
+  priority?: 'normal' | 'urgent';
+}
 
-- API is readable and predictable.
-- Low chance of misuse.
-- No inflated public surface.
+declare function sendEmail(options: ISendEmailOptions): void;
+```

@@ -1,18 +1,22 @@
-# Principles LIFT
+# Principles: LIFT
 
-## When to Use
+Apply before creating any type, helper, module, class, adapter, factory or abstraction.
 
-- Before creating a new type, helper, module, class, adapter, factory, or abstraction.
+## Rules
 
-## Local Rules
+- **Locate**: find existing contracts, types, helpers, patterns and modules.
+- **Identify**: what already solves part of the problem, and where duplication is emerging.
+- **Find**: the smallest coherent point of reuse, extension or composition.
+- **Try to be DRY**: remove real duplication without over-engineering. Judging what is "real" is in [principles-kiss-yagni.md](principles-kiss-yagni.md).
 
-- `Locate`: locate existing contracts, types, helpers, patterns, and modules.
-- `Identify`: identify what already solves part of the problem and where duplication is emerging.
-- `Find`: find the smallest coherent point of reuse, extension, or composition.
-- `Try to be DRY`: try to remove real duplication without introducing over-engineering.
+## Do / Don't
 
-## Quality Checklist
+```ts
+// ❌ a second money formatter, because the first was never searched for
+export function formatPrice(cents: number): string {
+  return (cents / 100).toFixed(2);
+}
 
-- Existing code was reviewed before creating something new.
-- The duplication addressed was real, not hypothetical.
-- The new abstraction did not increase opacity unnecessarily.
+// ✅ search the codebase first (for example grep for "toFixed" under src), then reuse or extend
+import { formatMoney } from '@app/shared/format-money';
+```

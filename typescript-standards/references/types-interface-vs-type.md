@@ -1,22 +1,28 @@
-# Types interface vs type
+# Types: interface vs type
 
-## When to Use
+## Rules
 
-- Choosing between `interface` and `type` for shared contracts.
+- Use `interface` for object contracts and stable public surfaces. The name starts with `I` (`IOrder`).
+- Use `type` for unions, intersections, mapped and utility aliases, and expressive modeling.
+- Every interface lives in its own file (`<name>.interface.ts`) and has a generator; see [types-interface-generators.md](types-interface-generators.md).
+- Never declare an interface inside an implementation file (services, helpers, UI code, state stores).
+- Do not create an interface or type where a direct alias is enough.
 
-## Local Rules
+## Do / Don't
 
-- Preserve the repository convention: interfaces must start with `I`.
-- Interfaces must live in dedicated interface files.
-- Every interface must have a corresponding generator; see [types-interface-generators.md](types-interface-generators.md).
-- Use `interface` for object contracts and stable public surfaces.
-- Use `type` for unions, utility aliases, type composition, and more expressive modeling.
-- Do not create a redundant interface or type when a direct alias is sufficient.
-- Do not declare an interface inside implementation, service, helper, component, composable, store, or similar files.
+```ts
+// ❌ interface inside an implementation file, no prefix
+// order.service.ts
+interface Order {
+  id: string;
+}
 
-## Quality Checklist
+// ✅ order.interface.ts
+export interface IOrder {
+  id: string;
+  customerName: string;
+}
 
-- The choice between `interface` and `type` was made based on the nature of the contract.
-- Interfaces follow the `I` prefix.
-- Interfaces live in dedicated files.
-- Interfaces have a corresponding generator.
+// ✅ a union is a type
+export type TOrderEvent = { kind: 'created' } | { kind: 'cancelled'; reason: string };
+```

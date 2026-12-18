@@ -1,25 +1,23 @@
-# Architecture functions vs classes
+# Architecture: functions vs classes
 
-## When to Use
+## Rules
 
-- Decide the structural form of a new or refactored module.
+- Functions and modules are the default form in TypeScript.
+- Use a class only when internal state, identity, lifecycle, encapsulated invariants or real polymorphism justify it.
+- Do not create classes to satisfy OO principles ritually, nor generic services, managers or handlers without real design pressure.
 
-## Local Rules
-
-- Prefer functions and modules as the default in TypeScript.
-- Use classes when internal state, identity, lifecycle, encapsulated invariants or real polymorphism justify it.
-- Do not create classes just to accommodate OO principles in a ritualistic way.
-- Do not introduce generic services, managers or handlers without real design pressure.
-
-## Example
+## Do / Don't
 
 ```ts
+// ❌ a class with no state, only to hold a function
+export class EmailNormalizer {
+  normalize(email: string): string {
+    return email.trim().toLowerCase();
+  }
+}
+
+// ✅ a function in a module
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
 ```
-
-## Quality Checklist
-
-- The choice between function and class was made based on real need.
-- No class-heavy design without concrete benefit.

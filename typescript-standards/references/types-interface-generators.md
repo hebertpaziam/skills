@@ -1,38 +1,50 @@
-# Types interface generators
+# Types: interface generators
 
-## When to Use
+## Rules
 
-- Creating a new interface.
-- Updating an existing interface.
-- Generating mock, fixture, or test data for TypeScript contracts.
+- Every interface has a generator, including output and derived interfaces (for example `IOrderSummary`).
+- The generator uses `faker.js`, lives in `<name>.generator.ts` (kebab-case) and covers at least every required field. Overrides are welcome when they keep the contract valid.
+- Location: next to the interface. If the project keeps generators in a separate tree, mirror the interface's path there.
+- Enum fields use `faker.helpers.enumValue(MyEnum)`; branded ids go through their constructor (`toUserId(faker.string.uuid())`). Enums and brands need no generator of their own.
+- Signature: `(overrides: Partial<IThing> = {}, seed?: number)`. A generator never defaults the seed.
+- One seed per execution. `faker.seed()` is global, so a generator calls it only when it **receives** a seed, and never forwards a seed to the generators it composes. The caller (a test) creates the seed and passes it to the top generator only.
 
-## Local Rules
+## Do / Don't
 
-- Every interface must have a corresponding generator.
-- The generator must use `faker.js`.
-- The generator must live in a dedicated generator file.
-- The generator must respect the folder hierarchy adopted by the project for the corresponding interface.
-- If the project centralizes generators in a separate tree, mirror the same logical hierarchy of the interface in that tree.
-- The generator must create or receive a single random `seed` per execution.
-- All fields generated for the interface must derive from that same `seed`.
-- Do not generate a `seed` per field, per nested object, or per isolated call within the same data tree.
-- When the generator composes other generators, share the same seeded context across the entire tree.
-- The generator must fill at least all required fields of the interface.
-- Overrides are acceptable when they simplify usage without breaking the base contract.
+```ts
+// ❌ always reseeds (the default seed makes every call reseed): every line item repeats the same values
+export function generateOrderLineItem(seed = 1): IOrderLineItem {
+  faker.seed(seed);
+  return { sku: faker.string.alphanumeric(8), quantity: faker.number.int({ min: 1, max: 9 }) };
+}
+```
 
-## Example structure
+```ts
+// ✅ order-line-item.generator.ts: seeds only when it receives a seed
+export function generateOrderLineItem(
+  overrides: Partial<IOrderLineItem> = {},
+  seed?: number,
+): IOrderLineItem {
+  if (seed !== undefined) {
+    faker.seed(seed);
+  }
+  return { sku: faker.string.alphanumeric(8), quantity: faker.number.int({ min: 1, max: 9 }), ...overrides };
+}
 
-- `src/domain/user/user.interface.ts`
-- `src/domain/user/user.generator.ts`
-- `src/domain/user/user.interface.ts`
-- `src/mock/generators/domain/user/user.generator.ts`
+// ✅ order.generator.ts: the root receives the seed, children never do
+export function generateOrder(overrides: Partial<IOrder> = {}, seed?: number): IOrder {
+  if (seed !== undefined) {
+    faker.seed(seed);
+  }
+  return {
+    id: faker.string.uuid(),
+    lineItems: faker.helpers.multiple(() => generateOrderLineItem(), { count: 3 }),
+    ...overrides,
+  };
+}
+```
 
-## Quality Checklist
+## Layouts
 
-- The interface has a corresponding generator.
-- The generator uses `faker.js`.
-- The generator is in a dedicated file.
-- The generator respects the project's folder hierarchy.
-- A single random `seed` is used per execution.
-- All contract data derives from the same `seed`.
-- The generator covers the required fields of the interface.
+- Side by side: `src/orders/order.interface.ts` and `src/orders/order.generator.ts`.
+- Mirrored tree: `src/orders/order.interface.ts` and `src/mock/generators/orders/order.generator.ts`.
