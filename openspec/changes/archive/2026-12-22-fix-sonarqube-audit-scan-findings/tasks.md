@@ -15,4 +15,4 @@
 - [x] 3.1 Rodar a suíte `node --test` da skill e confirmar que continua passando
 - [x] 3.2 Recriar o container local uma vez (`docker rm -f sonarqube-audit-server`, preservando os volumes) e rodar uma auditoria completa no modo Docker: o servidor fica `UP` sem a flag e o relatório é gerado
 - [x] 3.3 Confirmar com `docker inspect sonarqube-audit-server` que o container não tem `SONAR_ES_BOOTSTRAP_CHECKS_DISABLE` no ambiente
-- [x] 3.4 Rodar `uvx snyk-agent-scan@latest --skills sonarqube-audit` (envia o conteúdo da skill para a API da Snyk) e registrar se o E004 desapareceu e qual é a severidade restante do W013 — **Pulada** a pedido do usuário (o scanner exige `SNYK_TOKEN`); a verificação fica para a auditoria do skills.sh após publicar
+- [ ] 3.4 Rodar `uvx snyk-agent-scan@latest --skills sonarqube-audit` (envia o conteúdo da skill para a API da Snyk) e registrar se o E004 desapareceu e qual é a severidade restante do W013 — **Não executada**: pulada a pedido do usuário (o scanner exige `SNYK_TOKEN`); a verificação fica para a auditoria do skills.sh após publicar
