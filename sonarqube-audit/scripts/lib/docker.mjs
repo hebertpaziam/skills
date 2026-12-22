@@ -88,7 +88,6 @@ function createContainer(port) {
   const r = docker(
     "run", "-d", "--name", CONTAINER_NAME, "--network", NETWORK_NAME,
     "-p", `127.0.0.1:${port}:9000`,
-    "-e", "SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true",
     "-v", `${VOLUMES.data}:/opt/sonarqube/data`,
     "-v", `${VOLUMES.extensions}:/opt/sonarqube/extensions`,
     "-v", `${VOLUMES.logs}:/opt/sonarqube/logs`,
@@ -148,8 +147,9 @@ function serverFailure(reason) {
   const logs = docker("logs", "--tail", "30", CONTAINER_NAME);
   return new AuditError(
     `${reason}.\nÚltimos logs:\n${(logs.stdout || "") + (logs.stderr || "")}\n` +
-    "Dicas: o Elasticsearch embutido exige `vm.max_map_count >= 262144` no host " +
-    "(Linux/WSL2: `sudo sysctl -w vm.max_map_count=262144`) e ~2-4 GB de RAM livres. " +
+    "Dicas: o Elasticsearch embutido exige `vm.max_map_count >= 262144` no host e ~2-4 GB de RAM livres. " +
+    "Linux/WSL2: `sudo sysctl -w vm.max_map_count=262144` (para persistir, grave `vm.max_map_count=262144` em /etc/sysctl.d/). " +
+    "Windows com Docker Desktop: adicione `kernelCommandLine = \"sysctl.vm.max_map_count=262144\"` na seção `[wsl2]` de %USERPROFILE%\\.wslconfig e rode `wsl --shutdown`. " +
     "Se a imagem foi rebaixada para uma versão anterior, o banco não volta de versão: " +
     `remova os volumes (docker rm -f ${CONTAINER_NAME}; docker volume rm ${Object.values(VOLUMES).join(" ")}) e rode novamente.`,
   );

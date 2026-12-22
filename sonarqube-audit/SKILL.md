@@ -15,7 +15,7 @@ Somente com pedido **explícito**: "audit sonarqube", "scan sonarqube", "relató
 
 Se a intenção não for 100% clara, rode `detect` (abaixo) e confirme informando o modo:
 
-> Vou rodar uma auditoria SonarQube neste projeto no modo **{modo}**. {Docker: baixa/sobe o SonarQube Community em Docker (~2–4 GB de RAM; a 1ª execução demora alguns minutos) | Aproximado: sem Docker o resultado é apenas aproximado e só cobre JS/TS}. O relatório vai para `sonarqube-reports/`. Confirma? (sim/não)
+> Vou rodar uma auditoria SonarQube neste projeto no modo **{modo}**. {Docker: baixa/sobe o SonarQube Community em Docker (~2–4 GB de RAM; a 1ª execução demora alguns minutos) e mantém um container e volumes `sonarqube-audit-*` no seu Docker entre execuções | Aproximado: sem Docker o resultado é apenas aproximado e só cobre JS/TS}. O relatório vai para `sonarqube-reports/`. Confirma? (sim/não)
 
 Só execute após confirmação explícita.
 
@@ -58,7 +58,7 @@ Salve o JSON de enriquecimento em diretório temporário do sistema (nunca dentr
 
 - Community não tem análise de taint; JSP é coberto só pelas regras do plugin Web do Sonar.
 - Java sem bytecode perde precisão em regras semânticas — por isso a skill oferece compilar (Maven: bytecode e dependências; Gradle: só o bytecode). Se o usuário recusar, a limitação fica registrada no relatório.
-- Docker local: o Elasticsearch embutido exige `vm.max_map_count >= 262144` no host.
+- Docker local: o Elasticsearch embutido roda com as checagens de inicialização ativas e exige `vm.max_map_count >= 262144` no host. Se o servidor não subir por isso, o erro traz o ajuste para WSL2/Linux e para Windows com Docker Desktop.
 - Sem permissão no socket do Docker (usuário fora do grupo `docker`) → a skill cai no modo aproximado e avisa.
 - `--publish` sem Docker usa o scanner npm (`@sonar/scan`, instalado em diretório temporário), que precisa de um JRE (Java 17+ ou o fornecido por um SonarQube >= 10.6). O token precisa da permissão *Execute Analysis*.
 
@@ -69,3 +69,20 @@ Salve o JSON de enriquecimento em diretório temporário do sistema (nunca dentr
 - **Chave do projeto:** `<nome-da-pasta>-<hash do caminho>`; pastas homônimas não compartilham histórico. Projetos auditados antes dessa regra ficam órfãos no Sonar local (sem efeito); para limpar, apague-os pela UI (`--keep` deixa o servidor no ar) ou via `api/projects/delete`.
 - **Tokens:** cada execução usa um token próprio e o revoga ao final.
 - **Cache do scanner:** volume `sonarqube-audit-scanner-cache` (plugins de análise); pode ser removido a qualquer momento com `docker volume rm`.
+
+## Efeitos colaterais (modo Docker)
+
+Além do relatório em `sonarqube-reports/`, o modo Docker deixa estes recursos na máquina:
+
+- **Docker:** container `sonarqube-audit-server`, rede `sonarqube-audit-net` e volumes `sonarqube-audit-data`, `sonarqube-audit-extensions`, `sonarqube-audit-logs` e `sonarqube-audit-scanner-cache`. Os volumes persistem entre execuções.
+- **Somente nesse SonarQube local criado pela skill:** troca da senha padrão do `admin` (a senha gerada fica em `~/.config/sonarqube-audit/`), criação do projeto da auditoria e geração/revogação dos tokens da própria skill (`sonarqube-audit-*`).
+- **Modo servidor (`SONAR_URL`):** nada disso é feito. A skill usa o token fornecido e só publica uma análise com `--publish`, após confirmação.
+
+Para remover tudo:
+
+```
+docker rm -f sonarqube-audit-server
+docker network rm sonarqube-audit-net
+docker volume rm sonarqube-audit-data sonarqube-audit-extensions sonarqube-audit-logs sonarqube-audit-scanner-cache
+rm -r ~/.config/sonarqube-audit
+```
